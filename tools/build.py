@@ -87,6 +87,9 @@ def check_output(folder,domain):
 
 def build():
  settings=load('settings.json');home=load('home.json');faqs=load('faqs.json')
+ # Pages CMS omits optional fields when the editor leaves them empty.
+ settings.setdefault('extra_navigation', [])
+ settings.setdefault('redirects', [])
  required(settings,'business_name','domain','logo','social_image')
  domain=settings['domain'].rstrip('/');settings['domain']=domain
  if not re.fullmatch(r'https://[a-z0-9.-]+',domain):raise ValueError('Domain must be a plain https:// domain without a path')
