@@ -427,3 +427,145 @@ content:
       format: markdown
     description: Use the formatting toolbar. The page title is already H1; use Heading
       2 or Heading 3 inside content.
+- name: blog_settings
+  label: Travel guides overview
+  type: file
+  path: content/blog-settings.json
+  format: json
+  fields:
+  - name: heading
+    label: Page heading
+    type: string
+    required: true
+  - name: intro
+    label: Introduction
+    type: text
+    required: true
+  - name: seo_title
+    label: SEO title
+    type: string
+    required: true
+  - name: seo_description
+    label: SEO description
+    type: text
+    required: true
+  - name: empty_heading
+    label: Heading before first guide
+    type: string
+    required: true
+  - name: empty_text
+    label: Text before first guide
+    type: text
+    required: true
+- name: blog
+  label: Blog / Travel guides
+  type: collection
+  path: content/blog
+  format: json
+  filename:
+    template: '{fields.slug}.json'
+    field: false
+  subfolders: false
+  operations:
+    rename: false
+    delete: false
+  view:
+    primary: title
+    fields:
+    - title
+    - published
+    - date
+    - category
+    sort: date
+    order: desc
+  fields:
+  - name: slug
+    label: URL slug
+    type: string
+    required: true
+    description: 'Example: jeddah-airport-pickup-guide. Keep unchanged after publishing.'
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+  - name: published
+    label: Publish this guide
+    type: boolean
+    required: true
+    default: false
+    description: Leave off while writing. Publishing happens on the next successful
+      Cloudflare build.
+  - name: title
+    label: Article title
+    type: string
+    required: true
+  - name: excerpt
+    label: Short introduction
+    type: text
+    required: true
+  - name: category
+    label: Topic
+    type: string
+    required: false
+    description: 'Examples: Airport transfers, Journey planning, Family travel'
+  - name: date
+    label: Publication date
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+    description: Use the actual publication date. Future scheduling is not enabled.
+  - name: updated
+    label: Last updated
+    type: date
+    required: false
+    default: ''
+    options:
+      format: yyyy-MM-dd
+    description: Leave empty until you make a meaningful update.
+  - name: author
+    label: Author name
+    type: string
+    required: false
+    description: Optional real author name. Leave blank to use Masar Makkah Taxi as
+      the publisher/byline.
+  - name: image
+    label: Cover image
+    type: image
+    required: false
+  - name: image_alt
+    label: Image description
+    type: string
+    required: false
+    description: Required if you select a cover image.
+  - name: image_caption
+    label: Image caption
+    type: string
+    required: false
+    description: Label illustrations as illustrations. Use only photos you have permission
+      to publish.
+  - name: seo_title
+    label: SEO title
+    type: string
+    required: true
+  - name: seo_description
+    label: SEO description
+    type: text
+    required: true
+  - name: body
+    label: Article content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Write for travellers. Use Heading 2 and Heading 3; an on-page contents
+      list is generated automatically. Link to relevant routes and cite official sources
+      for changing travel rules.
+  - name: related_routes
+    label: Related transfer routes
+    type: reference
+    required: false
+    options:
+      collection: routes
+      multiple: true
+      max: 4
+      value: '{fields.slug}'
+      label: '{primary}'
+      search: title,slug
