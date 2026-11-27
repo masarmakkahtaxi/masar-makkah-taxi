@@ -3,16 +3,13 @@
   "brand_line_1": "Masar",
   "brand_line_2": "Makkah Taxi",
   "domain": "https://masarmakkahtaxi.com",
-  "whatsapp_number": "",
   "logo": "/assets/logo.svg",
   "social_image": "/assets/hero.webp",
   "topbar_locations": "Jeddah · Makkah · Madinah",
   "topbar_message": "Plan your transfer before you arrive",
   "footer_description": "Private Transfers Across\nMakkah, Madinah & Jeddah",
   "footer_note": "All journeys are subject to availability and confirmation.",
-  "cta_title": "Your next journey starts here.",
+  "cta_title": "Your next journey starts here. Your next journey starts here.",
   "cta_text": "Tell us your route and travel date. We will check availability and send a quote.",
-  "cta_button": "Get a WhatsApp quote",
-  "extra_navigation": [],
-  "redirects": []
+  "cta_button": "Get a WhatsApp quote"
 }
