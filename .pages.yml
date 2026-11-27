@@ -1,0 +1,429 @@
+media:
+  input: public/assets
+  output: /assets
+  extensions:
+  - webp
+  - jpg
+  - jpeg
+  - png
+  - svg
+  rename: safe
+content:
+- name: settings
+  label: Site settings & WhatsApp
+  type: file
+  path: content/settings.json
+  format: json
+  fields:
+  - name: business_name
+    label: Business name
+    type: string
+    required: true
+  - name: brand_line_1
+    label: Brand line 1
+    type: string
+    required: true
+  - name: brand_line_2
+    label: Brand line 2
+    type: string
+    required: true
+  - name: domain
+    label: Website domain
+    type: string
+    required: true
+    readonly: true
+  - name: whatsapp_number
+    label: Saudi WhatsApp number
+    type: string
+    required: false
+    pattern:
+      regex: ^(?:9665[0-9]{8})?$
+      message: Leave blank, or enter 9665 followed by 8 digits. No plus sign or spaces.
+    description: Leave empty until your Saudi SIM is ready. Changing this updates
+      all WhatsApp buttons.
+  - name: logo
+    label: Logo
+    type: image
+    required: true
+  - name: social_image
+    label: Social sharing image
+    type: image
+    required: true
+  - name: topbar_locations
+    label: Topbar locations
+    type: string
+    required: true
+  - name: topbar_message
+    label: Topbar message
+    type: string
+    required: true
+  - name: footer_description
+    label: Footer description
+    type: text
+    required: true
+  - name: footer_note
+    label: Footer note
+    type: string
+    required: true
+  - name: cta_title
+    label: Quote banner heading
+    type: string
+    required: true
+  - name: cta_text
+    label: Quote banner text
+    type: text
+    required: true
+  - name: cta_button
+    label: Quote banner button label
+    type: string
+    required: true
+  - name: extra_navigation
+    label: Extra menu links
+    type: object
+    required: false
+    fields:
+    - name: label
+      label: Menu label
+      type: string
+      required: true
+    - name: url
+      label: Page address
+      type: string
+      required: true
+      description: 'Example: /travel-tips/. Add the published page before linking
+        to it.'
+    list: true
+  - name: redirects
+    label: Moved-page redirects
+    type: object
+    required: false
+    fields:
+    - name: from
+      label: Old page path
+      type: string
+      required: true
+      description: 'Example: /old-name/'
+    - name: to
+      label: New live page path
+      type: string
+      required: true
+      description: 'Example: /new-name/'
+    list: true
+- name: home
+  label: Homepage
+  type: file
+  path: content/home.json
+  format: json
+  fields:
+  - &id001
+    name: seo_title
+    label: SEO title
+    type: string
+    required: true
+  - &id002
+    name: seo_description
+    label: SEO description
+    type: text
+    required: true
+  - name: eyebrow
+    label: Small text above headline
+    type: string
+    required: true
+  - name: heading
+    label: Main headline
+    type: text
+    required: true
+  - name: intro
+    label: Introduction
+    type: text
+    required: true
+  - name: hero_image
+    label: Hero photo
+    type: image
+    required: true
+  - name: hero_image_alt
+    label: Hero photo description
+    type: string
+    required: true
+  - name: image_note
+    label: Hero photo caption
+    type: string
+    required: true
+  - name: benefits
+    label: Three short benefits
+    type: text
+    required: true
+    list:
+      min: 3
+      max: 3
+  - name: quote_heading
+    label: Quote heading
+    type: string
+    required: true
+  - name: routes_heading
+    label: Routes heading
+    type: string
+    required: true
+  - name: routes_intro
+    label: Routes intro
+    type: text
+    required: true
+  - name: comfort_image
+    label: Interior photo
+    type: image
+    required: true
+  - name: comfort_image_alt
+    label: Interior photo description
+    type: string
+    required: true
+  - name: comfort_caption
+    label: Comfort caption
+    type: string
+    required: true
+  - name: comfort_heading
+    label: Comfort heading
+    type: text
+    required: true
+  - name: comfort_checks
+    label: Comfort checklist
+    type: string
+    required: true
+    list: true
+  - name: steps_heading
+    label: Steps heading
+    type: string
+    required: true
+  - name: steps
+    label: Three booking steps
+    type: object
+    required: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: text
+      label: Text
+      type: text
+      required: true
+    list:
+      min: 3
+      max: 3
+  - name: faq_heading
+    label: Faq heading
+    type: string
+    required: true
+  - name: faq_intro
+    label: Faq intro
+    type: string
+    required: true
+- name: faqs
+  label: Frequently asked questions
+  type: file
+  path: content/faqs.json
+  format: json
+  fields:
+  - name: items
+    label: Questions and answers
+    type: object
+    required: true
+    fields:
+    - name: question
+      label: Question
+      type: string
+      required: true
+    - name: answer
+      label: Answer
+      type: rich-text
+      required: true
+      options:
+        format: markdown
+      description: Use the formatting toolbar. The page title is already H1; use Heading
+        2 or Heading 3 inside content.
+    list: true
+- name: routes_overview
+  label: Routes overview
+  type: file
+  path: content/routes.json
+  format: json
+  fields:
+  - *id001
+  - *id002
+  - name: heading
+    label: Heading
+    type: string
+    required: true
+  - name: lead
+    label: Introduction
+    type: text
+    required: true
+  - name: body
+    label: Page content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Use the formatting toolbar. The page title is already H1; use Heading
+      2 or Heading 3 inside content.
+- name: routes
+  label: Transfer routes
+  type: collection
+  path: content/routes
+  format: json
+  filename:
+    template: '{fields.slug}.json'
+    field: false
+  subfolders: false
+  operations:
+    rename: false
+    delete: false
+  view:
+    primary: title
+    fields:
+    - title
+    - published
+    - slug
+  fields:
+  - &id003
+    name: slug
+    label: URL slug
+    type: string
+    required: true
+    pattern:
+      regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      message: Use lowercase words separated by hyphens.
+    description: Keep this unchanged after publishing. Changing it changes the page
+      address. To move a page, add an old-to-new redirect under Site settings.
+  - &id004
+    name: published
+    label: Publish this page
+    type: boolean
+    required: true
+    description: Turn on when ready to publish. Turning off an existing page removes
+      it from the website.
+  - name: order
+    label: Display order
+    type: number
+    required: true
+  - name: title
+    label: Route name
+    type: string
+    required: true
+  - name: heading
+    label: Page heading
+    type: string
+    required: true
+  - name: short
+    label: Route card summary
+    type: text
+    required: true
+  - name: lead
+    label: Page introduction
+    type: text
+    required: true
+  - name: image
+    label: Route photo
+    type: image
+    required: true
+  - name: image_alt
+    label: Photo description
+    type: string
+    required: true
+  - name: pickup
+    label: Pickup location
+    type: string
+    required: true
+    description: Use the same spelling as other routes where applicable.
+  - name: destination
+    label: Destination location
+    type: string
+    required: true
+  - *id001
+  - *id002
+  - name: body
+    label: Page content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Use the formatting toolbar. The page title is already H1; use Heading
+      2 or Heading 3 inside content.
+- name: pages
+  label: Pages & articles
+  type: collection
+  path: content/pages
+  format: json
+  filename:
+    template: '{fields.slug}.json'
+    field: false
+  subfolders: false
+  operations:
+    rename: false
+    delete: false
+  view:
+    primary: title
+    fields:
+    - title
+    - published
+    - slug
+  fields:
+  - *id003
+  - *id004
+  - name: title
+    label: Short page name
+    type: string
+    required: true
+  - name: heading
+    label: Page heading
+    type: string
+    required: true
+  - name: lead
+    label: Page introduction
+    type: text
+    required: true
+  - *id001
+  - *id002
+  - name: body
+    label: Page content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Use the formatting toolbar. The page title is already H1; use Heading
+      2 or Heading 3 inside content.
+  - name: show_cta
+    label: Show WhatsApp quote banner
+    type: boolean
+    required: true
+- name: contact
+  label: Contact page
+  type: file
+  path: content/contact.json
+  format: json
+  fields:
+  - *id001
+  - *id002
+  - name: heading
+    label: Heading
+    type: string
+    required: true
+  - name: lead
+    label: Introduction
+    type: text
+    required: true
+  - name: card_title
+    label: Contact box heading
+    type: string
+    required: true
+  - name: card_text
+    label: Contact box text
+    type: text
+    required: true
+  - name: body
+    label: Page content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Use the formatting toolbar. The page title is already H1; use Heading
+      2 or Heading 3 inside content.
