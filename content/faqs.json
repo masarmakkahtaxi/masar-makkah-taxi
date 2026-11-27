@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "question": "Can I book before arriving in Saudi Arabia?",
+      "answer": "Yes. Share your travel details in advance so we can check availability and arrange your pickup. A request is an enquiry; your booking is confirmed after the fare and journey details are agreed."
+    },
+    {
+      "question": "What if my flight is delayed?",
+      "answer": "Message us with your updated arrival information as soon as you can. We will check whether the pickup can be adjusted. Waiting time and any additional charges should be agreed as part of your booking."
+    },
+    {
+      "question": "How much luggage can I bring?",
+      "answer": "Tell us the number of large suitcases and any additional items, such as a pushchair or wheelchair. Passenger and luggage capacity depend on the vehicle confirmed for your journey."
+    },
+    {
+      "question": "Can I request a return transfer?",
+      "answer": "Yes. Share the dates, pickup locations and flight details for both journeys. Each transfer is subject to availability and a confirmed quote."
+    },
+    {
+      "question": "When is my booking confirmed?",
+      "answer": "Sending the form or a WhatsApp message does not confirm a booking. Your transfer is confirmed when we explicitly agree the fare, date, time, vehicle and pickup details with you."
+    },
+    {
+      "question": "Can I request Ziyarat visits or a Miqat stop?",
+      "answer": "Include your requested stops when you enquire. We will check availability and confirm the itinerary and any extra cost before you book."
+    }
+  ]
+}

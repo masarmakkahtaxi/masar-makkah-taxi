@@ -1,0 +1,55 @@
+"""Exercise real CMS edits against a disposable copy of the repository."""
+from pathlib import Path
+import json,shutil,subprocess,sys,tempfile,unittest
+ROOT=Path(__file__).resolve().parents[1]
+
+class ContentPublishingTests(unittest.TestCase):
+ def setUp(self):
+  self.temp=tempfile.TemporaryDirectory();self.repo=Path(self.temp.name)/'site'
+  shutil.copytree(ROOT,self.repo,ignore=shutil.ignore_patterns('dist','.build','.git','__pycache__','.openai'))
+ def tearDown(self):self.temp.cleanup()
+ def edit(self,name,**values):
+  file=self.repo/'content'/name;data=json.loads(file.read_text());data.update(values);file.write_text(json.dumps(data))
+ def build(self,success=True):
+  result=subprocess.run([sys.executable,str(self.repo/'tools/build.py')],capture_output=True,text=True)
+  self.assertEqual(result.returncode,0 if success else 1,result.stdout+result.stderr)
+  return result
+ def output(self,name='index.html'):return (self.repo/'dist'/name).read_text()
+ def test_existing_urls_and_escaped_edits(self):
+  self.edit('home.json',heading='Travel <safely> & comfortably',seo_title='A "quoted" title <safe>')
+  self.build();html=self.output()
+  self.assertIn('Travel &lt;safely&gt; &amp; comfortably',html)
+  self.assertIn('<title>A &#34;quoted&#34; title &lt;safe&gt;</title>',html)
+  for path in json.loads((self.repo/'content/protected-urls.json').read_text()):
+   self.assertTrue((self.repo/'dist'/path.strip('/')/'index.html').exists())
+  self.assertIn('"whatsappNumber": ""',self.output('config.js'))
+ def test_number_and_failed_build_preserves_output(self):
+  self.edit('settings.json',whatsapp_number='966500000000');self.build()
+  self.assertIn('966500000000',self.output('config.js'))
+  previous=self.output('config.js')
+  self.edit('settings.json',whatsapp_number='123');self.build(False)
+  self.assertEqual(self.output('config.js'),previous)
+ def test_new_page_navigation_markdown_and_draft_cleanup(self):
+  item={'slug':'travel-tips','title':'Travel tips','heading':'Before you fly','lead':'Prepare for arrival.','seo_title':'Travel tips | Masar Makkah Taxi','seo_description':'Practical transfer preparation.','published':True,'show_cta':True,'body':'## Bring your details\n\n**Flight number** and hotel name.\n\n[Contact us](/contact/)\n\n<script>alert(1)</script>'}
+  file=self.repo/'content/pages/travel-tips.json';file.write_text(json.dumps(item))
+  self.edit('settings.json',extra_navigation=[{'label':'Travel tips','url':'/travel-tips/'}]);self.build()
+  self.assertIn('/travel-tips/',self.output('sitemap.xml'))
+  self.assertIn('<strong>Flight number</strong>',self.output('travel-tips/index.html'))
+  self.assertNotIn('<script>alert(1)</script>',self.output('travel-tips/index.html'))
+  self.edit('settings.json',extra_navigation=[]);self.edit('pages/travel-tips.json',published=False);self.build()
+  self.assertFalse((self.repo/'dist/travel-tips').exists())
+ def test_new_route_and_location_prefill(self):
+  data=json.loads((self.repo/'content/routes/makkah-to-madinah.json').read_text());data.update(slug='taif-to-makkah',title='Taif to Makkah',heading='Taif to Makkah Taxi',pickup='Taif hotel',destination='Makkah hotel')
+  (self.repo/'content/routes/taif-to-makkah.json').write_text(json.dumps(data));self.build()
+  self.assertIn('<option>Taif hotel</option>',self.output())
+  self.assertIn('/routes/taif-to-makkah/',self.output('routes/index.html'))
+  self.assertIn('pickup=Taif+hotel',self.output('routes/taif-to-makkah/index.html'))
+ def test_broken_image_and_path_conflict_block_publication(self):
+  self.edit('home.json',hero_image='/assets/missing.webp');self.build(False)
+  self.edit('home.json',hero_image='/assets/hero.webp');self.edit('pages/about.json',slug='contact');self.build(False)
+ def test_existing_route_requires_redirect_if_moved(self):
+  self.edit('routes/makkah-to-madinah.json',slug='makkah-madinah-transfer');self.build(False)
+  self.edit('settings.json',redirects=[{'from':'/routes/makkah-to-madinah/','to':'/routes/makkah-madinah-transfer/'}]);self.build()
+  self.assertIn('/routes/makkah-to-madinah/ /routes/makkah-madinah-transfer/ 301',self.output('_redirects'))
+
+if __name__=='__main__':unittest.main(verbosity=2)

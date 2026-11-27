@@ -1,0 +1,3 @@
+{% include 'subhero.html' %}
+<section class="section wrap narrow prose">{{ data.body | markdown }}</section>
+{% if data.show_cta %}{% include 'cta.html' %}{% endif %}

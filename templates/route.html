@@ -1,0 +1,3 @@
+{% include 'subhero.html' %}
+<section class="section wrap article-grid"><article class="prose"><img class="route-detail-image" src="{{ data.image }}" alt="{{ data.image_alt }}" width="1536" height="1024">{{ data.body | markdown }}</article><aside class="side-card"><h2>Your journey, clearly agreed.</h2><p>Share your route and travel date. We will check availability and send your quote on WhatsApp.</p><a class="button" href="{{ quote }}">Request this transfer</a><ul class="checklist"><li>Pickup location confirmed</li><li>Vehicle and capacity checked</li><li>Fare agreed before booking</li></ul><p>Images are illustrative. Your vehicle is confirmed with your quote.</p><a class="text-link" href="/routes/">Explore all routes</a></aside></section>
+{% include 'cta.html' %}

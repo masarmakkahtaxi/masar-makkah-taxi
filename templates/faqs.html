@@ -1,0 +1,1 @@
+<div class="faq-list">{% for item in faqs['items'] %}<details {% if loop.first %}open{% endif %}><summary>{{ item.question }}</summary><div class="faq-answer">{{ item.answer | markdown }}</div></details>{% endfor %}</div>

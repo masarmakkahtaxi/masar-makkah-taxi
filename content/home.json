@@ -1,0 +1,45 @@
+{
+  "seo_title": "Masar Makkah Taxi | Private Umrah & Airport Transfers",
+  "seo_description": "Request private taxi transfers between Jeddah Airport, Makkah and Madinah. Plan your Umrah journey with Masar Makkah Taxi and enquire on WhatsApp.",
+  "eyebrow": "Private Umrah taxis & airport transfers",
+  "heading": "Private taxis for\nyour Umrah journey.",
+  "intro": "Jeddah airport pickups and comfortable transfers between Makkah and Madinah, arranged before you arrive.",
+  "image_note": "Illustrative image · Vehicle confirmed with your quote",
+  "quote_heading": "Where would you like to go?",
+  "routes_heading": "Your main Umrah routes",
+  "routes_intro": "Airport pickups, hotel transfers and journeys between the holy cities.",
+  "comfort_caption": "Illustrative interior · Vehicle and luggage capacity confirmed before booking",
+  "comfort_heading": "Know the details\nbefore you travel.",
+  "steps_heading": "A simple way to arrange your ride",
+  "faq_heading": "Before you travel",
+  "faq_intro": "A few helpful answers for your journey.",
+  "hero_image": "/assets/hero.webp",
+  "hero_image_alt": "Illustration of a private transfer vehicle on a street in Makkah",
+  "comfort_image": "/assets/interior.webp",
+  "comfort_image_alt": "Illustrative beige passenger vehicle interior",
+  "comfort_checks": [
+    "Pickup arrangements agreed in advance",
+    "Space checked for passengers and luggage",
+    "Fare and waiting terms explained clearly",
+    "One WhatsApp contact for your journey"
+  ],
+  "benefits": [
+    "Private\ntransfers",
+    "Clear\nquotes",
+    "WhatsApp\nsupport"
+  ],
+  "steps": [
+    {
+      "title": "Share your journey",
+      "text": "Send your route, date and group details."
+    },
+    {
+      "title": "Receive your quote",
+      "text": "We check availability and send your fare."
+    },
+    {
+      "title": "Confirm your transfer",
+      "text": "Accept the quote and receive pickup details."
+    }
+  ]
+}
