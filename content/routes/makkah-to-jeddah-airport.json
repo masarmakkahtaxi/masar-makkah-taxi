@@ -2,15 +2,43 @@
   "slug": "makkah-to-jeddah-airport",
   "title": "Makkah to Jeddah Airport",
   "heading": "Makkah to Jeddah Airport Taxi",
-  "seo_title": "Makkah to Jeddah Airport Taxi | Masar Makkah Taxi",
-  "seo_description": "Arrange your private departure transfer from Makkah to Jeddah Airport. Share your flight details so the pickup can be planned with time for your journey.",
+  "seo_title": "Makkah to Jeddah Airport Taxi | Departure Transfer",
+  "seo_description": "Private taxi from your Makkah hotel to Jeddah Airport (JED). Plan your pickup time around your flight and agree the fare in advance.",
   "short": "Plan your departure transfer.",
-  "lead": "Arrange your private departure transfer from Makkah to Jeddah Airport. Share your flight details so the pickup can be planned with time for your journey.",
+  "lead": "A booked pickup from your Makkah hotel, timed around your flight home from Jeddah.",
   "image": "/assets/photos/highway.webp",
   "image_alt": "Car on a highway with mountains behind",
   "pickup": "Makkah hotel",
   "destination": "Jeddah Airport",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "About 80–100 km"
+    },
+    {
+      "label": "Usual drive",
+      "value": "1 to 1.5 hours, longer at peak times"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## When should you leave Makkah?\n\nWork backwards from your flight. Airlines commonly ask international passengers to arrive about three hours before departure, so add the drive and a safety margin. For an international flight, many travellers leave Makkah five to six hours ahead, and earlier in Ramadan and after Hajj. Always follow your airline's own advice.\n\n## Before pickup\n\n* Settle your hotel bill and bring your bags down early.\n* If you plan a last tawaf before leaving, allow time for it and for the crowds.\n* Ask your airline how Zamzam water may be carried.\n* Have your passport and ticket with you, not packed in a suitcase.\n\n## What to send us\n\nYour hotel, flight number, departure time, terminal if you know it, and the number of passengers and bags. We confirm the pickup time, vehicle and total fare in writing.\n\n[See fares](/fares/) · [Jeddah Airport to Makkah](/routes/jeddah-airport-to-makkah/)",
+  "faqs": [
+    {
+      "question": "What time should I be collected for my flight?",
+      "answer": "For international flights, five to six hours before departure is a sensible starting point from Makkah. Allow more in busy seasons and check your airline."
+    },
+    {
+      "question": "Can you collect us from near the Haram?",
+      "answer": "Vehicle access near Masjid al-Haram is limited at busy times. We agree a reachable pickup point with you in advance."
+    },
+    {
+      "question": "Can we stop in Jeddah on the way?",
+      "answer": "Yes, if your flight time allows. Tell us when you enquire so the stop and any extra cost are agreed."
+    }
+  ],
   "order": 3,
-  "published": true,
-  "body": "## Plan backwards from your flight\n\nProvide your departure flight number, scheduled flight time, terminal if known, and your Makkah hotel location. We will discuss a pickup time with you; please also follow your airline’s check-in and arrival guidance.\n\n## Be ready at the agreed meeting point\n\nHotel entrances and access roads can be busy. Confirm the meeting location in advance, have your bags ready, and keep your phone available. Tell us promptly if your flight or hotel changes so we can review your transfer.\n\n## What to include in your enquiry\n\n* Departure flight number, time and terminal\n* Makkah hotel name and pickup location\n* Passenger and large bag count\n* Any fixed arrival deadline or extra stop\n\n## How much does this transfer cost?\n\nYour quote depends on the journey date, vehicle availability, number of passengers, luggage and requested stops. We confirm the total fare and what it includes before you book. No fare is fixed by submitting the enquiry form.\n\n[Read how booking confirmation works](/booking-terms/)"
+  "published": true
 }

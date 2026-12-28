@@ -5,11 +5,136 @@
   "seo_title": "Umrah Transport Services | Masar Makkah Taxi",
   "seo_description": "Airport transfers, Makkah and Madinah journeys, Ziyarat visits and group transport. Request a quote on WhatsApp.",
   "items": [
-    { "icon": "plane", "title": "Airport transfers", "text": "Pickups and drop-offs for Jeddah, Madinah and Taif airports. Share your flight number so arrival can be planned." },
-    { "icon": "route", "title": "Makkah and Madinah transfers", "text": "Private hotel-to-hotel journeys between the two holy cities, with your requested stops agreed in advance." },
-    { "icon": "mosque", "title": "Ziyarat visits", "text": "Visit places of interest in Makkah and Madinah. Tell us where you want to go and how long you have." },
-    { "icon": "pin", "title": "Taif and day trips", "text": "Return trips from Makkah or Jeddah, planned around the stops you choose." },
-    { "icon": "train", "title": "Train station transfers", "text": "Rides between your hotel and the Haramain high speed railway station." },
-    { "icon": "group", "title": "Families and groups", "text": "Larger vehicles for families and Umrah groups. Tell us your passenger and luggage numbers." }
+    {
+      "icon": "plane",
+      "title": "Airport transfers",
+      "text": "Pickups and drop-offs for Jeddah, Madinah and Taif airports. Share your flight number so arrival can be planned.",
+      "slug": "airport-transfers",
+      "heading": "Umrah Airport Transfers in Jeddah, Madinah and Taif",
+      "seo_title": "Umrah Airport Taxi: Jeddah, Madinah and Taif Airports",
+      "seo_description": "Private airport taxi for Umrah travellers at Jeddah (JED), Madinah (MED) and Taif airports. Send your flight details and agree the fare first.",
+      "image": "/assets/photos/jeddah-airport.webp",
+      "image_alt": "Travellers in an airport arrivals hall with palm trees",
+      "body": "## Airports we cover\n\n* **Jeddah (JED):** the usual arrival point for Umrah. Travel [to Makkah](/routes/jeddah-airport-to-makkah/) or [straight to Madinah](/routes/jeddah-airport-to-madinah/).\n* **Madinah (MED):** convenient if you visit Madinah first or fly home from there. See [Madinah airport transfers](/routes/madinah-airport-transfers/).\n* **Taif (TIF):** ask with your flight details and destination.\n\n## Arrivals\n\n1. Send your flight number, date, landing time, passengers, bags and hotel.\n2. We confirm the vehicle and total fare.\n3. We agree the meeting point for your terminal.\n4. Tell us about any change to your flight.\n\n## Departures\n\nSend your flight time and hotel. We agree a pickup time that leaves a margin for traffic, check-in and security. See [Makkah to Jeddah Airport](/routes/makkah-to-jeddah-airport/) for how to time it.\n\n## Flying into Jeddah or Madinah?\n\nJeddah is much nearer to Makkah. Landing in Madinah suits travellers who begin there: the airport is a short drive from the Prophet's Mosque, and the miqat is on the way to Makkah afterwards. Compare the whole journey, not only the ticket price.",
+      "faqs": [
+        {
+          "question": "Which airport should I choose for Umrah?",
+          "answer": "Jeddah if you go to Makkah first, Madinah if you start your visit there. Your package and flight prices may also decide it."
+        },
+        {
+          "question": "Where will I meet the driver?",
+          "answer": "We agree the meeting point before you travel, based on your airline and terminal. Keep your phone reachable when you land."
+        },
+        {
+          "question": "Can you collect a large group from the airport?",
+          "answer": "Tell us the number of people and bags, and we will say which vehicle or vehicles can be arranged."
+        }
+      ]
+    },
+    {
+      "icon": "route",
+      "title": "Makkah and Madinah transfers",
+      "text": "Private hotel-to-hotel journeys between the two holy cities, with your requested stops agreed in advance.",
+      "slug": "makkah-madinah-transfers",
+      "heading": "Taxi Service Between Makkah and Madinah",
+      "seo_title": "Makkah Madinah Taxi Service | Private Car, Both Ways",
+      "seo_description": "Private car, van or coach between Makkah and Madinah in either direction. Plan the miqat stop, breaks and hotel pickup, and agree the fare first.",
+      "image": "/assets/photos/highway.webp",
+      "image_alt": "Car on a highway with mountains behind",
+      "body": "## Two directions, two different journeys\n\n**[Makkah to Madinah](/routes/makkah-to-madinah/)** usually follows Umrah. The main things to plan are your check-out, prayer times and breaks.\n\n**[Madinah to Makkah](/routes/madinah-to-makkah/)** is often made with the intention of Umrah, which adds a [miqat stop at Abyar Ali](/blog/madinah-to-makkah-miqat-stop/).\n\nThe road is about 420 to 450 km and usually takes 4.5 to 5 hours, plus stops.\n\n## Planning your whole trip\n\nYou can ask about all your journeys at once, for example:\n\n1. Jeddah Airport to your Makkah hotel\n2. Makkah to Madinah\n3. Your Madinah hotel to the airport\n\nEach part is quoted and confirmed with its own date and time.\n\n## Private car or train?\n\nThe [Haramain train](/routes/haramain-station-transfers/) is quicker. A private vehicle goes from hotel to hotel and keeps your bags with you, which often matters for families and older pilgrims.",
+      "faqs": [
+        {
+          "question": "How long is the journey between Makkah and Madinah?",
+          "answer": "Usually 4.5 to 5 hours by road, plus breaks."
+        },
+        {
+          "question": "Is the fare the same in both directions?",
+          "answer": "It can differ. Ask about each direction with its date, vehicle and stops."
+        },
+        {
+          "question": "Can we travel at night?",
+          "answer": "Send your preferred time and we will confirm whether it is available."
+        }
+      ]
+    },
+    {
+      "icon": "mosque",
+      "title": "Ziyarat visits",
+      "text": "Visit places of interest in Makkah and Madinah. Tell us where you want to go and how long you have.",
+      "slug": "ziyarat",
+      "heading": "Ziyarat Taxi in Makkah and Madinah",
+      "seo_title": "Ziyarat Taxi in Makkah and Madinah | Private Car",
+      "seo_description": "Private Ziyarat transport in Makkah and Madinah for your family or group. Compare the places visited, how long to allow and how to book.",
+      "image": "/assets/photos/madinah-dome.webp",
+      "image_alt": "The Green Dome of Al-Masjid an-Nabawi in Madinah",
+      "body": "## Ziyarat with your own vehicle\n\nZiyarat means visiting places of history and meaning around the holy cities. It is not one of the rites of Umrah, so you can fit it in when it suits your group.\n\n## Makkah or Madinah\n\n* **[Makkah Ziyarat](/tours/makkah-ziyarat/):** Jabal al-Nour, Jabal Thawr, Mina, Muzdalifah and Arafat.\n* **[Madinah Ziyarat](/tours/madinah-ziyarat/):** Masjid Quba, Uhud, Masjid al-Qiblatayn and the area of the Trench.\n\nAllow about three to four hours for either one.\n\n## Planning it well\n\n* Start early to avoid the heat.\n* Agree your return time around the prayers.\n* Say if anyone uses a wheelchair or cannot walk far.\n* Leave a good margin before any flight or train.\n\n## What to send us\n\nThe city, date, preferred start time, the places you want to see and the number of people.",
+      "faqs": [
+        {
+          "question": "Is Ziyarat required for Umrah?",
+          "answer": "No. It is not one of the rites of Umrah. Many pilgrims make these visits while they are in the holy cities."
+        },
+        {
+          "question": "Can we visit both cities?",
+          "answer": "Yes, on separate days, while you are staying in each."
+        },
+        {
+          "question": "Can we add or remove places?",
+          "answer": "Yes. Send your list and the time you have, and we confirm what fits."
+        }
+      ]
+    },
+    {
+      "icon": "pin",
+      "title": "Taif and day trips",
+      "text": "Return trips from Makkah or Jeddah, planned around the stops you choose.",
+      "page_link": "/tours/taif-day-trip/"
+    },
+    {
+      "icon": "train",
+      "title": "Train station transfers",
+      "text": "Rides between your hotel and the Haramain high speed railway station.",
+      "page_link": "/routes/haramain-station-transfers/"
+    },
+    {
+      "icon": "group",
+      "title": "Families and groups",
+      "text": "Larger vehicles for families and Umrah groups. Tell us your passenger and luggage numbers.",
+      "slug": "families-and-groups",
+      "heading": "Umrah Transport for Families and Groups",
+      "seo_title": "Family and Group Umrah Transport | Vans and Coaches",
+      "seo_description": "Family vans, minibuses and a coach for Umrah groups in Saudi Arabia. Choose by passengers and luggage, and agree the fare before you travel.",
+      "image": "/assets/photos/coaster.webp",
+      "image_alt": "White and blue Toyota Coaster minibus in a parking area",
+      "body": "## Choose by group size\n\n* **Up to 7 people:** [Hyundai Staria](/fleet/hyundai-staria/)\n* **Up to 10 people:** [Toyota Hiace](/fleet/toyota-hiace/)\n* **Up to 20 people:** [Toyota Coaster](/fleet/toyota-coaster/)\n\nFor a larger party, tell us your numbers and we will say what can be arranged.\n\n## Count luggage as well as people\n\nA full set of seats does not mean room for a full set of suitcases. Give an honest count of large bags, boxes, pushchairs and wheelchairs before the vehicle is agreed.\n\n## Children and older relatives\n\nAsk about child seats, the height of the step and wheelchair space before you book. Our [family checklist](/blog/umrah-transport-checklist-families-elderly/) lists what to check.\n\n## One contact for the group\n\nGive one name and number and a single list of flights and hotels. Agree a meeting point everyone can find, and share it with the group before you travel.",
+      "faqs": [
+        {
+          "question": "Can our whole group travel in one vehicle?",
+          "answer": "Up to about 20 people in a Coaster, depending on luggage. Larger groups need more than one vehicle, subject to availability."
+        },
+        {
+          "question": "How early should a group book?",
+          "answer": "As early as you can, especially for Ramadan and Hajj."
+        },
+        {
+          "question": "Can you collect from more than one hotel?",
+          "answer": "Name both hotels when you enquire. Extra pickups add time and are agreed with the fare."
+        }
+      ]
+    }
+  ],
+  "body": "## Where we arrange transfers\n\nWe focus on Jeddah, Makkah, Madinah and Taif: airport pickups and departures, journeys between cities, [Haramain station rides](/routes/haramain-station-transfers/) and [Ziyarat tours](/tours/).\n\n## How to book\n\n1. Send your route, date and time.\n2. Tell us how many passengers and large bags you have.\n3. Receive the vehicle and total fare.\n4. Confirm once the pickup details are agreed.\n\nSee [all routes](/routes/) and [vehicles](/fleet/).",
+  "faqs": [
+    {
+      "question": "How far ahead should I book?",
+      "answer": "As early as you can, especially for Ramadan, Hajj and group travel."
+    },
+    {
+      "question": "Can one booking cover my whole trip?",
+      "answer": "Yes. Send your full itinerary and we quote each journey."
+    },
+    {
+      "question": "Do you help wheelchair users?",
+      "answer": "Tell us the wheelchair type and whether the passenger can transfer to a seat. We check what can be arranged before you book."
+    }
   ]
 }

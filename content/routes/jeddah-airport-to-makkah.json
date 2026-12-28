@@ -2,15 +2,47 @@
   "slug": "jeddah-airport-to-makkah",
   "title": "Jeddah Airport to Makkah",
   "heading": "Jeddah Airport to Makkah Taxi",
-  "seo_title": "Jeddah Airport to Makkah Taxi | Masar Makkah Taxi",
-  "seo_description": "Arrange a private pickup from Jeddah Airport to your Makkah hotel before you travel. Share your flight and group details for a tailored quote.",
+  "seo_title": "Jeddah Airport to Makkah Taxi | Private Umrah Transfer",
+  "seo_description": "Private taxi from Jeddah Airport (JED) to your Makkah hotel, about 80–100 km. Send your flight and group size and agree the fare before you travel.",
   "short": "Arrive at your Makkah hotel.",
-  "lead": "Arrange a private pickup from Jeddah Airport to your Makkah hotel before you travel. Share your flight and group details for a tailored quote.",
+  "lead": "A private car, van or coach from King Abdulaziz International Airport to your Makkah hotel, arranged before you land.",
   "image": "/assets/photos/jeddah-airport.webp",
   "image_alt": "Travellers in an airport arrivals hall with palm trees",
   "pickup": "Jeddah Airport",
   "destination": "Makkah hotel",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "About 80–100 km"
+    },
+    {
+      "label": "Usual drive",
+      "value": "1 to 1.5 hours, longer in Ramadan and Hajj"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## Getting from Jeddah Airport to Makkah\n\nMany Umrah visitors fly into King Abdulaziz International Airport (code JED) in Jeddah and continue to Makkah by road or rail. A private transfer takes your whole group and its luggage from the airport towards your hotel in one trip, without changing vehicles.\n\n## How the airport pickup works\n\n1. Send your flight number, arrival date, number of passengers, number of large bags and your Makkah hotel.\n2. We confirm the vehicle and the total fare in writing.\n3. We agree the meeting point for your arrival terminal.\n4. If your flight changes, message us with the new time as soon as you can.\n\nAllow time for passport control and baggage collection. Queues can be long during Ramadan and the Hajj season.\n\n## Ihram before you land\n\nMany pilgrims flying to Jeddah put on ihram before the aircraft passes the miqat, so they arrive ready for Umrah. Your driver cannot change where your miqat is, so confirm this with your group leader or a scholar before you fly.\n\n## Which vehicle do you need?\n\n* A [Toyota Camry](/fleet/toyota-camry/) suits a couple or a small family with light luggage.\n* A [Hyundai Staria](/fleet/hyundai-staria/) or [GMC Yukon](/fleet/gmc-yukon/) gives a family more room.\n* A [Toyota Hiace](/fleet/toyota-hiace/) or [Coaster](/fleet/toyota-coaster/) is for larger groups.\n\nCount suitcases as well as people. A wheelchair, pushchair or extra boxes also take space.\n\n## Taxi or train?\n\nThe Haramain high speed railway serves Jeddah airport and suits travellers with little luggage, but you still need a ride from Makkah station to your hotel. Compare the choices in [taxi, train or bus](/blog/jeddah-airport-to-makkah-taxi-train-or-bus/).\n\n[See fares](/fares/) · [How booking is confirmed](/booking-terms/)",
+  "faqs": [
+    {
+      "question": "How long is the taxi ride from Jeddah Airport to Makkah?",
+      "answer": "Usually about 1 to 1.5 hours for roughly 80 to 100 km. Traffic and checkpoints near Makkah can add time, especially in Ramadan and Hajj."
+    },
+    {
+      "question": "How much does a taxi from Jeddah Airport to Makkah cost?",
+      "answer": "It depends on the date, the vehicle, your group and any stops. We give you the total in writing before you book."
+    },
+    {
+      "question": "What happens if my flight is delayed?",
+      "answer": "Send us the new arrival time as soon as you know it. We will tell you whether the pickup can be moved and whether any waiting charge applies."
+    },
+    {
+      "question": "Can the car reach my hotel next to Masjid al-Haram?",
+      "answer": "Some streets near the Grand Mosque are closed to vehicles at busy times. Send your hotel name and we will agree the nearest practical drop-off point."
+    }
+  ],
   "order": 1,
-  "published": true,
-  "body": "## Start with your arrival details\n\nSend your arrival date, flight number, terminal if known, and the name of your Makkah hotel. Include all passengers and large bags so the vehicle can be checked before your booking is confirmed.\n\n## Airport pickup, agreed in advance\n\nYour pickup time and meeting point are agreed with you before travel. Airport formalities, luggage collection and road conditions can affect your departure time. If your flight changes, message us as soon as possible so we can check the arrangements.\n\n## What to include in your enquiry\n\n* Arrival flight number and terminal, if known\n* Full hotel name or map location in Makkah\n* Number of passengers, children and large bags\n* Any requested stops, including a Miqat stop\n\n## How much does this transfer cost?\n\nYour quote depends on the journey date, vehicle availability, number of passengers, luggage and requested stops. We confirm the total fare and what it includes before you book. No fare is fixed by submitting the enquiry form.\n\n[Read how booking confirmation works](/booking-terms/)"
+  "published": true
 }

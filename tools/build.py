@@ -98,7 +98,37 @@ def render_markdown(text):
     for token in tokens:
         if token.type in ('heading_open', 'heading_close') and token.tag == 'h1':
             token.tag = 'h2'
+        # Mark links to our own pages, so a page hidden later cannot stop the whole site updating.
+        for child in token.children or []:
+            if child.type == 'link_open':
+                href = child.attrGet('href') or ''
+                if href.startswith('/') and not href.startswith('//'):
+                    child.attrSet('data-content-link', '1')
     return Markup(markdown.renderer.render(tokens, markdown.options, {}))
+
+
+CONTENT_LINK = re.compile(r'<a href="(/[^"]*)"( title="[^"]*")? data-content-link="1">(.*?)</a>', re.S)
+
+
+def resolve_content_links(folder, live, moved):
+    """Links typed into page text: follow redirects, and show plain text if the page is gone."""
+    for file in folder.rglob('*.html'):
+        html = file.read_text(encoding='utf-8')
+
+        def fix(match):
+            href, title, inner = match.group(1), match.group(2) or '', match.group(3)
+            path = urlsplit(href).path
+            page = path if path.endswith('/') else path + '/'
+            if page not in live and not (folder / unquote(path.lstrip('/'))).is_file():
+                if page not in moved:
+                    print('NOTE: link removed because that page is not published:', href)
+                    return inner
+                href = moved[page]
+            return f'<a href="{href}"{title}>{inner}</a>'
+
+        updated = CONTENT_LINK.sub(fix, html)
+        if updated != html:
+            file.write_text(updated, encoding='utf-8')
 
 
 env = Environment(loader=FileSystemLoader(ROOT / 'templates'),
@@ -212,6 +242,12 @@ def check_output(folder, domain):
     return len(parsed)
 
 
+def check_faqs(entry):
+    entry['faqs'] = items(entry, 'faqs')
+    for faq in entry['faqs']:
+        required(faq, 'question', 'answer')
+
+
 def slugify(text):
     return re.sub(r'[^a-z0-9]+', '-', str(text).lower()).strip('-')
 
@@ -220,7 +256,7 @@ def slugify(text):
 TEXTS = {
     'quote_button': 'Get a quote', 'form_button': 'Request a quote on WhatsApp',
     'form_note': 'We confirm availability and the total fare before your booking.',
-    'popular_label': 'Popular requests', 'service_link': 'Ask about this', 'vehicle_button': 'Book this vehicle',
+    'popular_label': 'Popular requests', 'service_link': 'Ask about this', 'service_more': 'Read more', 'vehicle_button': 'Book this vehicle',
     'vehicle_link': 'View details', 'tour_button': 'Ask about this tour', 'fare_button': 'Get fare',
     'route_link': 'View route', 'route_box_title': 'Your journey, clearly agreed.',
     'route_box_text': 'Share your route and travel date. We will check availability and send your quote on WhatsApp.',
@@ -231,6 +267,8 @@ TEXTS = {
     'review_empty_heading': 'Have you travelled with us?', 'review_empty_text': 'Send us your feedback on WhatsApp.',
     'review_button': 'Share feedback', 'booking_soon': 'WhatsApp booking opens soon',
     'contact_button': 'Enquire on WhatsApp',
+    'faq_title': 'Common questions', 'other_routes': 'Other routes', 'tour_link': 'What is included',
+    'all_routes': 'See all routes',
 }
 
 
@@ -284,6 +322,10 @@ def build():
     routes = sorted(collection('routes'), key=lambda r: (r.get('order', 999), r['title']))
     for route in routes:
         required(route, 'image', 'image_alt', 'pickup', 'destination', 'short', 'lead')
+        check_faqs(route)
+        route['facts'] = items(route, 'facts')
+        for fact in route['facts']:
+            required(fact, 'label', 'value')
     pages = collection('pages')
     posts = blog_posts()
 
@@ -291,14 +333,19 @@ def build():
     services['items'] = items(services)
     for item in services['items']:
         required(item, 'title', 'text')
-        with_defaults(item, icon='car')
+        with_defaults(item, icon='car', slug='', heading='', body='', seo_title='', seo_description='',
+                      image='', image_alt='', page_link='')
+        check_faqs(item)
+        item['slug'] = slugify(item['slug'] or item['title'])
+        item['has_page'] = bool(item['body'] and item['slug'])
         item['anchor'] = 'service-' + slugify(item['title'])
 
     fleet = load('fleet.json')
     fleet['items'] = [v for v in items(fleet) if v.get('published', True)]
     for vehicle in fleet['items']:
         required(vehicle, 'name', 'type')
-        with_defaults(vehicle, image='', art='sedan', passengers='', bags='', description='', fare_column='', slug='')
+        with_defaults(vehicle, image='', art='sedan', passengers='', bags='', description='', fare_column='', slug='', body='')
+        check_faqs(vehicle)
         vehicle['slug'] = slugify(vehicle['slug'] or vehicle['name'])
         if not vehicle['slug']:
             raise ValueError('Each vehicle needs a name in English letters')
@@ -334,7 +381,10 @@ def build():
     tours['items'] = items(tours)
     for tour in tours['items']:
         required(tour, 'title', 'text')
-        with_defaults(tour, image='', image_alt='')
+        with_defaults(tour, image='', image_alt='', slug='', body='', seo_title='', seo_description='')
+        check_faqs(tour)
+        tour['slug'] = slugify(tour['slug'] or tour['title'])
+        tour['has_page'] = bool(tour['body'] and tour['slug'])
 
     blog = with_defaults(load('blog-settings.json', {}),
                          heading='Travel guides', intro='Practical help for planning your journey.',
@@ -351,9 +401,24 @@ def build():
     asset_version = sha256(b''.join((ROOT / 'public/assets' / name).read_bytes()
                                     for name in ('style.css', 'app.js'))).hexdigest()[:10]
 
+    config_js = ('window.MASAR_CONFIG = Object.freeze('
+                 + json.dumps({'whatsappNumber': phone, 'businessName': settings['business_name']}) + ');\n')
+    config_version = sha256(config_js.encode('utf-8')).hexdigest()[:10]
+    phone_display = f'+{phone[:3]} {phone[3:5]} {phone[5:8]} {phone[8:]}' if phone else ''
+
     if STAGING.exists():
         shutil.rmtree(STAGING)
     shutil.copytree(ROOT / 'public', STAGING)
+
+    # Where each service card leads: its own page, or an existing page named in "page_link".
+    known = ({'/routes/', '/fleet/', '/tours/', '/fares/', '/contact/', '/blog/'}
+             | {'/routes/' + x['slug'] + '/' for x in routes} | {'/fleet/' + x['slug'] + '/' for x in fleet['items']}
+             | {'/tours/' + x['slug'] + '/' for x in tours['items'] if x['has_page']}
+             | {'/blog/' + x['slug'] + '/' for x in posts} | {'/' + x['slug'] + '/' for x in pages})
+    for item in services['items']:
+        item['url'] = ('/services/' + item['slug'] + '/' if item['has_page']
+                       else item['page_link'] if item['page_link'] in known else '')
+        item['menu_url'] = item['url'] or '/services/#' + item['anchor']
 
     paths = []
     hidden = set()
@@ -363,22 +428,56 @@ def build():
         'fleet': fleet, 'fares': fares, 'fare_rows': fare_rows, 'fare_columns': fare_columns,
         'has_prices': has_prices, 'gallery': gallery, 'reviews': reviews, 'blog': blog, 'posts': posts,
         'locations': locations, 'video_id': youtube_id(home['video_url']),
-        'asset_version': asset_version, 'year': datetime.now(timezone.utc).year,
+        'asset_version': asset_version, 'config_version': config_version, 'phone_display': phone_display,
+        'year': datetime.now(timezone.utc).year,
     }
-    org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': settings['business_name'],
-           'url': domain, 'logo': domain + settings['logo']}
+    org_id = domain + '/#organization'
+    org = {'@context': 'https://schema.org', '@type': 'Organization', '@id': org_id,
+           'name': settings['business_name'], 'url': domain + '/', 'logo': domain + settings['logo'],
+           'areaServed': [{'@type': 'City', 'name': n} for n in ('Jeddah', 'Makkah', 'Madinah', 'Taif')]}
+    if phone:
+        org['contactPoint'] = {'@type': 'ContactPoint', 'contactType': 'reservations',
+                               'telephone': '+' + phone, 'areaServed': 'SA'}
+    socials = [settings[k] for k in ('facebook_url', 'instagram_url', 'tiktok_url') if settings[k]]
+    if socials:
+        org['sameAs'] = socials
+
+    def faq_schema(entries):
+        return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': f['question'],
+             'acceptedAnswer': {'@type': 'Answer',
+                                'text': str(render_markdown(f['answer'])).replace(' data-content-link="1"', '')}}
+            for f in entries]}
+
+    def service_schema(name, path, description):
+        return {'@context': 'https://schema.org', '@type': 'Service', 'name': name,
+                'serviceType': 'Private taxi transfer', 'description': description, 'url': domain + path,
+                'provider': {'@id': org_id}, 'areaServed': {'@type': 'Country', 'name': 'Saudi Arabia'}}
 
     def write(path, title, description, template, data=None, quote=None, noindex=False, schema=None,
-              filename=None):
+              filename=None, parent=None):
         required({'title': title, 'description': description}, 'title', 'description')
         if path in paths:
             raise ValueError('Duplicate page URL: ' + path)
         paths.append(path)
         ctx = {**context, 'data': data, 'quote': quote, 'path': path}
         content = env.get_template(template).render(**ctx)
+        extra = [schema] if schema else []
+        if path == '/':
+            extra.append({'@context': 'https://schema.org', '@type': 'WebSite', 'url': domain + '/',
+                          'name': settings['business_name'], 'publisher': {'@id': org_id}})
+            extra.append(faq_schema(faqs['items']))
+        elif data:
+            if data.get('faqs'):
+                extra.append(faq_schema(data['faqs']))
+            trail = [('Home', '/')] + ([parent] if parent else [])
+            trail.append((data.get('title') or data.get('name') or data.get('heading'), path))
+            extra.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'name': name, 'item': domain + url}
+                for i, (name, url) in enumerate(trail, 1)]})
         html = env.get_template('base.html').render(
-            **ctx, content=content, title=title, description=description,
-            schema=[org, schema] if schema else org, noindex=noindex)
+            **ctx, content=content, title=title, description=description, schema=[org] + extra,
+            noindex=noindex, og_image=(data or {}).get('image') or settings['social_image'])
         dest = STAGING / (filename or (path.strip('/') + '/index.html' if path != '/' else 'index.html'))
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html, encoding='utf-8')
@@ -390,25 +489,42 @@ def build():
                            ('fleet', 'fleet.html'), ('services', 'services.html')):
         data = load(name + '.json')
         required(data, 'heading', 'lead')
-        with_defaults(data, title=name.title())
+        with_defaults(data, title=name.title(), body='')
+        check_faqs(data)
         write('/' + name + '/', data['seo_title'], data['seo_description'], template, data)
     required(tours, 'heading', 'lead', 'seo_title', 'seo_description')
-    with_defaults(tours, title='Tours')
+    with_defaults(tours, title='Tours', body='')
+    check_faqs(tours)
     write('/tours/', tours['seo_title'], tours['seo_description'], 'tours.html', tours)
     write('/reviews/', reviews['seo_title'], reviews['seo_description'], 'reviews.html', reviews,
           noindex=not reviews['items'])
     for vehicle in fleet['items']:
-        write('/fleet/' + vehicle['slug'] + '/', vehicle['name'] + ' | ' + settings['business_name'],
-              (vehicle['description'] or vehicle['type']) + ' ' + vehicle['name']
-              + ' for private transfers with ' + settings['business_name'] + '.', 'vehicle.html', vehicle)
+        path = '/fleet/' + vehicle['slug'] + '/'
+        summary = (vehicle['name'] + ' with driver for private Umrah and airport transfers in Makkah, Madinah '
+                   'and Jeddah. Capacity, luggage and how to book.')
+        write(path, vehicle['name'] + ' with Driver | ' + settings['business_name'], summary, 'vehicle.html',
+              vehicle, schema=service_schema(vehicle['name'] + ' with driver', path, summary),
+              parent=('Vehicles', '/fleet/'))
+    for tour in tours['items']:
+        if tour['has_page']:
+            path = '/tours/' + tour['slug'] + '/'
+            summary = tour['seo_description'] or tour['text']
+            write(path, tour['seo_title'] or tour['title'] + ' | ' + settings['business_name'], summary,
+                  'tour.html', tour, schema=service_schema(tour['title'], path, summary),
+                  parent=('Tours', '/tours/'))
+    for item in services['items']:
+        if item['has_page']:
+            path = '/services/' + item['slug'] + '/'
+            summary = item['seo_description'] or item['text']
+            write(path, item['seo_title'] or item['title'] + ' | ' + settings['business_name'], summary,
+                  'service.html', item, schema=service_schema(item['title'], path, summary),
+                  parent=('Services', '/services/'))
     for route in routes:
         path = '/routes/' + route['slug'] + '/'
         quote = '/?' + urlencode({'pickup': route['pickup'], 'destination': route['destination']}) + '#quote'
-        service = {'@context': 'https://schema.org', '@type': 'Service',
-                   'name': route['title'] + ' private taxi transfer',
-                   'provider': {'@type': 'Organization', 'name': settings['business_name'], 'url': domain},
-                   'areaServed': {'@type': 'Country', 'name': 'Saudi Arabia'}, 'url': domain + path}
-        write(path, route['seo_title'], route['seo_description'], 'route.html', route, quote, schema=service)
+        write(path, route['seo_title'], route['seo_description'], 'route.html', route, quote,
+              schema=service_schema(route['title'] + ' private taxi', path, route['seo_description']),
+              parent=('Routes', '/routes/'))
     write('/blog/', blog['seo_title'], blog['seo_description'], 'blog.html', blog, noindex=not posts)
     for post in posts:
         path = '/blog/' + post['slug'] + '/'
@@ -421,7 +537,8 @@ def build():
         if post['image']:
             article['image'] = domain + post['image']
         lastmod[path] = post['updated'] or post['date']
-        write(path, post['seo_title'], post['seo_description'], 'post.html', post, schema=article)
+        write(path, post['seo_title'], post['seo_description'], 'post.html', post, schema=article,
+              parent=('Travel guides', '/blog/'))
     for data in pages:
         if data['slug'] in RESERVED_SLUGS:
             raise ValueError('Reserved page slug: ' + data['slug'])
@@ -431,10 +548,27 @@ def build():
           filename='404.html')
     paths.remove('/404/')
 
-    (STAGING / 'config.js').write_text(
-        'window.MASAR_CONFIG = Object.freeze('
-        + json.dumps({'whatsappNumber': phone, 'businessName': settings['business_name']}) + ');\n',
-        encoding='utf-8')
+    (STAGING / 'config.js').write_text(config_js, encoding='utf-8')
+
+    # A plain-text summary some AI tools read. Google Search ignores it.
+    def listing(heading, entries):
+        return ''.join(['\n## ' + heading + '\n\n'] + [f'- [{name}]({domain}{url}): {text}\n'
+                                                       for name, url, text in entries]) if entries else ''
+
+    llms = ['# ' + settings['business_name'] + '\n\n> ' + home['seo_description'] + '\n\n'
+            'Private, pre-booked taxi transfers in Saudi Arabia: Jeddah, Makkah, Madinah and Taif. '
+            'The fare is agreed in writing before a booking; sending an enquiry does not confirm it.'
+            + (' Book on WhatsApp: ' + phone_display + '.' if phone else '') + '\n',
+            listing('Routes', [(r['title'], '/routes/' + r['slug'] + '/', r['seo_description']) for r in routes]),
+            listing('Services', [(x['title'], '/services/' + x['slug'] + '/', x['text'])
+                                 for x in services['items'] if x['has_page']]),
+            listing('Vehicles', [(v['name'], '/fleet/' + v['slug'] + '/', ', '.join(
+                x for x in (v['type'], v['passengers'] and v['passengers'] + ' passengers') if x)) for v in fleet['items']]),
+            listing('Tours', [(x['title'], '/tours/' + x['slug'] + '/', x['text']) for x in tours['items'] if x['has_page']]),
+            listing('Travel guides', [(x['title'], '/blog/' + x['slug'] + '/', x['excerpt']) for x in posts]),
+            listing('Information', [('Fares', '/fares/', fares.get('seo_description', '')),
+                                    ('Contact', '/contact/', 'How to reach us.')])]
+    (STAGING / 'llms.txt').write_text(''.join(llms), encoding='utf-8')
     (STAGING / 'robots.txt').write_text(
         'User-agent: *\nAllow: /\nSitemap: ' + domain + '/sitemap.xml\n', encoding='utf-8')
     urls = ''.join(
@@ -447,18 +581,21 @@ def build():
 
     redirects = ['https://www.' + urlsplit(domain).netloc + '/* ' + domain + '/:splat 301']
     sources = set()
+    moved = {}
     for r in settings['redirects']:
         source, target = r['from'], r['to']
         if (not re.fullmatch(r'/(?:[a-z0-9-]+/)+', source) or source in paths or source in sources
                 or target not in paths):
             raise ValueError('Redirect needs a unique retired path and an existing live destination')
         sources.add(source)
+        moved[source] = target
         redirects.append(source + ' ' + target + ' 301')
     for old_path in load('protected-urls.json'):
         if old_path not in paths and old_path not in sources:
             raise ValueError('Existing published URL removed without a redirect: ' + old_path)
     (STAGING / '_redirects').write_text('\n'.join(redirects) + '\n', encoding='utf-8')
 
+    resolve_content_links(STAGING, set(paths) | {'/404/'}, moved)
     count = check_output(STAGING, domain)
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)

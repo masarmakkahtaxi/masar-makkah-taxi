@@ -3,9 +3,9 @@
 {%- for service in services['items'] %}
 <article class="service-card" id="{{ service.anchor }}">
   <span class="service-icon">{{ icon(service.icon) }}</span>
-  <h3>{{ service.title }}</h3>
+  <h3>{% if service.url %}<a href="{{ service.url }}">{{ service.title }}</a>{% else %}{{ service.title }}{% endif %}</h3>
   <p>{{ service.text }}</p>
-  <a class="text-link" href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, I would like to ask about: {{ service.title }}.">{{ texts.service_link }}</a>
+  <div class="card-links">{% if service.url %}<a class="button small" href="{{ service.url }}">{{ texts.service_more }}</a>{% endif %}<a class="text-link" href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, I would like to ask about: {{ service.title }}.">{{ texts.service_link }}</a></div>
 </article>
 {%- endfor %}
 </div>

@@ -37,7 +37,8 @@
 
 <section class="section tinted" id="routes"><div class="wrap">
   <div class="section-heading"><h2>{{ home.routes_heading | multiline }}</h2><p>{{ home.routes_intro | multiline }}</p></div>
-  {% include 'route-cards.html' %}
+  {% with limit=8 %}{% include 'route-cards.html' %}{% endwith %}
+<p class="centre"><a class="button outline" href="/routes/">{{ texts.all_routes }}</a></p>
 </div></section>
 
 {%- if fares.show_on_home and fare_rows %}

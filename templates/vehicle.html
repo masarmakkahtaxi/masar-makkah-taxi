@@ -11,6 +11,8 @@
     <p><a class="text-link" href="/fleet/">See all vehicles</a></p>
   </aside>
 </section>
+{% include 'page-body.html' %}
+{% include 'page-faqs.html' %}
 {%- set column = namespace(index=none) %}
 {%- for c in fare_columns %}{% if c.key == data.fare_column %}{% set column.index = loop.index0 %}{% endif %}{% endfor %}
 {%- if column.index is not none and fare_rows %}

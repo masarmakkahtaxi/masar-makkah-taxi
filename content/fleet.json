@@ -5,10 +5,114 @@
   "seo_title": "Our Vehicles: Sedan, Van, SUV and Coach | Masar Makkah Taxi",
   "seo_description": "Toyota Camry, Hyundai Staria, GMC Yukon, Toyota Hiace and Coaster for Umrah transfers. Request a quote on WhatsApp.",
   "items": [
-    { "name": "Toyota Camry", "image": "/assets/photos/camry.webp", "type": "Sedan", "art": "sedan", "passengers": "Up to 4", "bags": "2 to 3", "description": "A comfortable choice for couples and small families.", "fare_column": "camry", "published": true },
-    { "name": "Hyundai Staria", "type": "Family van", "art": "van", "passengers": "Up to 7", "bags": "4 to 5", "description": "Extra room for families travelling with luggage.", "fare_column": "staria", "published": true },
-    { "name": "GMC Yukon", "image": "/assets/photos/yukon.webp", "type": "Large SUV", "art": "suv", "passengers": "Up to 6", "bags": "4 to 5", "description": "A spacious, higher-comfort ride.", "fare_column": "yukon", "published": true },
-    { "name": "Toyota Hiace", "type": "Minibus", "art": "minibus", "passengers": "Up to 10", "bags": "Up to 10", "description": "For larger families and small groups.", "fare_column": "hiace", "published": true },
-    { "name": "Toyota Coaster", "image": "/assets/photos/coaster.webp", "type": "Group coach", "art": "coach", "passengers": "Up to 20", "bags": "Ask us", "description": "For Umrah groups travelling together.", "fare_column": "coaster", "published": true }
-  ]
+    {
+      "name": "Toyota Camry",
+      "image": "/assets/photos/camry.webp",
+      "type": "Sedan",
+      "art": "sedan",
+      "passengers": "Up to 4",
+      "bags": "2 to 3",
+      "description": "A comfortable choice for couples and small families.",
+      "fare_column": "camry",
+      "published": true,
+      "body": "## When a sedan is the right choice\n\nThe Camry is a comfortable choice for one to three adults, or a couple with children, travelling with a moderate amount of luggage. It is often used for [Jeddah Airport to Makkah](/routes/jeddah-airport-to-makkah/) and [Madinah airport](/routes/madinah-airport-transfers/) transfers.\n\n## Luggage\n\nPlan on two or three large suitcases plus small hand bags. If you are bringing a wheelchair, pushchair or extra boxes, tell us and we may suggest a larger vehicle.",
+      "faqs": [
+        {
+          "question": "Can four adults travel in a Camry?",
+          "answer": "Up to four passengers fit, but four adults with full luggage are more comfortable in a larger vehicle."
+        },
+        {
+          "question": "Do you provide child seats?",
+          "answer": "Tell us the child's age and weight before you book, and we will say whether a seat can be provided."
+        }
+      ]
+    },
+    {
+      "name": "Hyundai Staria",
+      "type": "Family van",
+      "art": "van",
+      "passengers": "Up to 7",
+      "bags": "4 to 5",
+      "description": "Extra room for families travelling with luggage.",
+      "fare_column": "staria",
+      "published": true,
+      "body": "## Room for a family\n\nThe Staria is a family van with space for more people and more suitcases than a sedan. Sliding doors make getting in easier in tight hotel forecourts.\n\n## Good for\n\nFamilies of five to seven, small groups of friends, and longer drives such as [Makkah to Madinah](/routes/makkah-to-madinah/), where extra space matters.",
+      "faqs": [
+        {
+          "question": "How many suitcases fit in a Staria?",
+          "answer": "Plan on four to five large bags. The exact space depends on how many seats are in use."
+        },
+        {
+          "question": "Is it suitable for elderly passengers?",
+          "answer": "Many families find it easy to board. Tell us about mobility needs so we can check before you book."
+        }
+      ]
+    },
+    {
+      "name": "GMC Yukon",
+      "image": "/assets/photos/yukon.webp",
+      "type": "Large SUV",
+      "art": "suv",
+      "passengers": "Up to 6",
+      "bags": "4 to 5",
+      "description": "A spacious, higher-comfort ride.",
+      "fare_column": "yukon",
+      "published": true,
+      "body": "## A spacious, higher-comfort ride\n\nThe Yukon is a large SUV for travellers who want more comfort on the road, for example on [Jeddah Airport to Madinah](/routes/jeddah-airport-to-madinah/).\n\n## Before you choose it\n\nIt sits higher than a sedan, so there is a step up. If someone in your group finds that difficult, tell us and we can talk about another vehicle.",
+      "faqs": [
+        {
+          "question": "How many people fit in a GMC Yukon?",
+          "answer": "Up to six passengers. With a lot of luggage, fewer people travel more comfortably."
+        },
+        {
+          "question": "Can I request this exact vehicle?",
+          "answer": "Yes. Choose it in the booking form. Your written confirmation states the vehicle for your journey."
+        }
+      ]
+    },
+    {
+      "name": "Toyota Hiace",
+      "type": "Minibus",
+      "art": "minibus",
+      "passengers": "Up to 10",
+      "bags": "Up to 10",
+      "description": "For larger families and small groups.",
+      "fare_column": "hiace",
+      "published": true,
+      "body": "## For larger families and small groups\n\nA Hiace keeps a group of up to ten travelling together, which makes hotel check-in, meals and prayer times easier to coordinate than splitting into several cars.\n\n## Luggage\n\nTen passengers can bring a lot of bags. Give us an honest count, including boxes and wheelchairs, so we can check whether a second vehicle or a luggage arrangement is needed.",
+      "faqs": [
+        {
+          "question": "How many passengers can travel in a Hiace?",
+          "answer": "Up to ten passengers, depending on luggage."
+        },
+        {
+          "question": "Is a Hiace good for Ziyarat?",
+          "answer": "Yes, it suits a family group visiting several places together. See our Ziyarat tour pages."
+        }
+      ]
+    },
+    {
+      "name": "Toyota Coaster",
+      "image": "/assets/photos/coaster.webp",
+      "type": "Group coach",
+      "art": "coach",
+      "passengers": "Up to 20",
+      "bags": "Ask us",
+      "description": "For Umrah groups travelling together.",
+      "fare_column": "coaster",
+      "published": true,
+      "body": "## For Umrah groups\n\nThe Coaster is a small coach for groups of up to twenty who want to move together between airports, hotels, the two holy cities and Ziyarat sites.\n\n## Booking a group transfer\n\nSend one passenger count, one luggage count and a single contact person for the group. Book early for Ramadan and Hajj, and tell us if anyone needs help boarding.",
+      "faqs": [
+        {
+          "question": "How many people can a Coaster carry?",
+          "answer": "Up to twenty. Luggage for a full group may need separate space, so ask us."
+        },
+        {
+          "question": "Can one coach do several transfers during our stay?",
+          "answer": "Yes, subject to availability. Send the full itinerary and we quote each part."
+        }
+      ]
+    }
+  ],
+  "body": "## Which vehicle fits your group?\n\n* **1 to 3 people:** [Toyota Camry](/fleet/toyota-camry/)\n* **4 to 7 people:** [Hyundai Staria](/fleet/hyundai-staria/)\n* **Extra comfort for up to 6:** [GMC Yukon](/fleet/gmc-yukon/)\n* **Up to 10 people:** [Toyota Hiace](/fleet/toyota-hiace/)\n* **Up to 20 people:** [Toyota Coaster](/fleet/toyota-coaster/)\n\nLuggage often decides the choice before seats do. Count every large suitcase, pushchair and wheelchair when you ask for a fare."
 }

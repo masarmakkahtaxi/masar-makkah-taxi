@@ -1,0 +1,40 @@
+{
+  "slug": "jeddah-to-makkah",
+  "title": "Jeddah to Makkah",
+  "heading": "Jeddah to Makkah Taxi from City Hotels and Homes",
+  "seo_title": "Jeddah to Makkah Taxi | From City Hotels and Homes",
+  "seo_description": "Private taxi from a Jeddah hotel, home or station to Makkah, about 80 km. One way or return. Agree the fare before you travel.",
+  "short": "From your hotel or home in Jeddah.",
+  "lead": "For visitors and residents starting in Jeddah city rather than at the airport.",
+  "image": "/assets/photos/jeddah.webp",
+  "image_alt": "White mosque on the Jeddah seafront",
+  "pickup": "Jeddah city",
+  "destination": "Makkah hotel",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "About 80 km"
+    },
+    {
+      "label": "Usual drive",
+      "value": "1 to 1.5 hours"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## Door to door from Jeddah\n\nSend your pickup address or a map pin, whether that is a hotel, a family home or Al Sulaymaniyah station, together with your destination in Makkah.\n\n## One way or return\n\nIf you are going for Umrah and returning the same day, tell us roughly how long you need. Umrah can take longer than expected when the Haram is crowded, so agree how waiting time is handled.\n\n## Ihram\n\nWhere you enter ihram depends on where you live and how you travelled. Confirm it with a scholar before you set off, so you are ready when the driver arrives.\n\n[See fares](/fares/) · [Jeddah Airport to Makkah](/routes/jeddah-airport-to-makkah/)",
+  "faqs": [
+    {
+      "question": "How long does it take from Jeddah to Makkah?",
+      "answer": "Usually 1 to 1.5 hours for about 80 km, longer on Fridays, in Ramadan and around Hajj."
+    },
+    {
+      "question": "Can you take us there and back in one day?",
+      "answer": "Yes, subject to availability. The waiting time and return pickup point are agreed with the fare."
+    }
+  ],
+  "order": 8,
+  "published": true
+}

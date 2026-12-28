@@ -12,7 +12,7 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ settings.domain }}{{ path }}">
-<meta property="og:image" content="{{ settings.domain }}{{ settings.social_image }}">
+<meta property="og:image" content="{{ settings.domain }}{{ og_image }}">
 <meta property="og:site_name" content="{{ settings.business_name }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ settings.logo }}" type="image/svg+xml">
@@ -20,10 +20,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={{ asset_version }}">
-<script defer src="/config.js"></script>
+<script defer src="/config.js?v={{ config_version }}"></script>
 <script defer src="/assets/app.js?v={{ asset_version }}"></script>
 <script type="application/ld+json">{{ schema | tojson }}</script>
-{%- if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+{%- if noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
     {%- set menus = [
       ('/routes/', 'Routes', routes | map(attribute='slug') | list, routes | map(attribute='title') | list, '/routes/', '/'),
       ('/fleet/', 'Vehicles', fleet['items'] | map(attribute='slug') | list, fleet['items'] | map(attribute='name') | list, '/fleet/', '/'),
-      ('/services/', 'Services', services['items'] | map(attribute='anchor') | list, services['items'] | map(attribute='title') | list, '/services/#', '')] %}
+      ('/services/', 'Services', services['items'] | map(attribute='menu_url') | list, services['items'] | map(attribute='title') | list, '', '')] %}
     {%- for url, label, keys, names, prefix, suffix in menus %}
     <div class="has-menu">
       <a href="{{ url }}"{% if path.startswith(url) %} aria-current="page"{% endif %}>{{ label }}</a>

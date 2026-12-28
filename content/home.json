@@ -1,6 +1,6 @@
 {
-  "seo_title": "Masar Makkah Taxi | Private Umrah & Airport Transfers",
-  "seo_description": "Request private taxi transfers between Jeddah Airport, Makkah and Madinah. Plan your Umrah journey with Masar Makkah Taxi and enquire on WhatsApp.",
+  "seo_title": "Umrah Taxi: Jeddah Airport, Makkah & Madinah | Masar Makkah",
+  "seo_description": "Private Umrah taxi from Jeddah Airport to Makkah and Madinah, Ziyarat tours and family vans. Agree your fare on WhatsApp before you travel.",
   "eyebrow": "Private Umrah taxis & airport transfers",
   "heading": "Private taxis for\nyour Umrah journey.",
   "intro": "Jeddah airport pickups and comfortable transfers between Makkah and Madinah, arranged before you arrive.",
@@ -42,7 +42,13 @@
       "text": "Accept the quote and receive pickup details."
     }
   ],
-  "popular": ["Makkah Ziyarat", "Madinah Ziyarat", "Taif day trip", "Miqat stop", "Group transport"],
+  "popular": [
+    "Makkah Ziyarat",
+    "Madinah Ziyarat",
+    "Taif day trip",
+    "Miqat stop",
+    "Group transport"
+  ],
   "services_heading": "How we can help",
   "services_intro": "Airport pickups, holy city transfers and Ziyarat visits, arranged on WhatsApp.",
   "fares_heading": "Popular routes and fares",

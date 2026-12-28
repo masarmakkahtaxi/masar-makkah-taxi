@@ -17,6 +17,7 @@ class ContentPublishingTests(unittest.TestCase):
  def output(self,name='index.html'):return (self.repo/'dist'/name).read_text()
  def test_existing_urls_and_escaped_edits(self):
   self.edit('home.json',heading='Travel <safely> & comfortably',seo_title='A "quoted" title <safe>')
+  self.edit('settings.json',whatsapp_number='')
   self.build();html=self.output()
   self.assertIn('Travel &lt;safely&gt; &amp; comfortably',html)
   self.assertIn('<title>A &#34;quoted&#34; title &lt;safe&gt;</title>',html)
@@ -67,11 +68,23 @@ class ContentPublishingTests(unittest.TestCase):
   html=self.output();self.assertIn('id="photos"',html);self.assertIn('Test review',html);self.assertIn('Test car',html)
   (self.repo/'content/gallery.json').write_text('{}');(self.repo/'content/reviews.json').write_text('{}');self.build()
  def test_guides_publish_and_stay_hidden_while_drafts(self):
+  for file in (self.repo/'content/blog').glob('*.json'):self.edit('blog/'+file.name,published=False)
   self.build()
   self.assertNotIn('/blog/',self.output('sitemap.xml'));self.assertIn('noindex',self.output('blog/index.html'))
   self.edit('blog/what-to-share-before-booking.json',published=True);self.build()
   self.assertIn('/blog/what-to-share-before-booking/',self.output('sitemap.xml'))
   self.assertIn('href="/blog/"',self.output())
+ def test_text_links_survive_a_hidden_or_moved_page(self):
+  self.edit('pages/about.json',body='See [the old page](/routes/old-name/) and [a gone page](/routes/gone/).')
+  self.edit('settings.json',redirects=[{'from':'/routes/old-name/','to':'/routes/makkah-to-madinah/'}]);self.build()
+  html=self.output('about/index.html')
+  self.assertIn('<a href="/routes/makkah-to-madinah/">the old page</a>',html)
+  self.assertIn('a gone page',html);self.assertNotIn('/routes/gone/',html);self.assertNotIn('data-content-link',html)
+ def test_service_cards_open_their_own_pages(self):
+  self.build();html=self.output('services/index.html')
+  self.assertIn('href="/services/airport-transfers/"',html);self.assertIn('href="/tours/taif-day-trip/"',html)
+  self.edit('tours.json',items=[]);self.build()
+  self.assertNotIn('/tours/taif-day-trip/',self.output('services/index.html'))
  def test_bad_video_link_blocks_publication(self):
   self.edit('home.json',video_url='https://youtu.be/abcdefghijk');self.build()
   self.assertIn('youtube-nocookie.com/embed/abcdefghijk',self.output())

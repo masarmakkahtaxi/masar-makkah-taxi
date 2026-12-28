@@ -105,7 +105,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .service-icon .icon{width:27px;height:27px}
 .service-card h3{color:var(--deep)}
 .service-card p{color:var(--muted);font-size:.94rem;margin:10px 0 16px}
-.service-card .text-link{margin-top:auto}
+.service-card h3 a{color:inherit;text-decoration:none}
+.card-links{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 
 .routes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:20px}
 .route-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
@@ -257,6 +258,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .vehicle-main .vehicle-art{width:100%}
 .fare-list.single{grid-template-columns:1fr}
 .fare-list.single strong{padding-right:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:0 0 26px}
+.facts div{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.facts dt{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-weight:700;color:var(--deep);line-height:1.35}
+.side-card h3{margin-top:26px;font-size:1.05rem}
+.side-links{list-style:none;padding:0;margin:10px 0 0}
+.side-links li{margin:8px 0}
+.side-links a{color:var(--green);font-weight:700;font-size:.92rem}
+.tour-card h3 a{color:inherit;text-decoration:none}
+.tour-card .text-link{margin-top:14px}
+.section+.section.prose{padding-top:0}
 html.translated-rtl body{direction:rtl}
 html.translated-rtl .hero::after{transform:scaleX(-1)}
 html.translated-rtl .fares tbody th,html.translated-rtl .fares thead th:first-child{left:auto;right:0;text-align:right}

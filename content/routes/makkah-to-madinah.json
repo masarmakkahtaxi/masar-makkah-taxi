@@ -2,15 +2,43 @@
   "slug": "makkah-to-madinah",
   "title": "Makkah to Madinah",
   "heading": "Makkah to Madinah Taxi",
-  "seo_title": "Makkah to Madinah Taxi | Masar Makkah Taxi",
-  "seo_description": "Plan the next part of your Umrah journey with a private transfer from your Makkah hotel to Madinah. Request a quote for your preferred date and group size.",
+  "seo_title": "Makkah to Madinah Taxi | Hotel-to-Hotel Private Transfer",
+  "seo_description": "Private taxi from your Makkah hotel to your Madinah hotel, about 420–450 km. Agree the fare, pickup time and rest stops before you travel.",
   "short": "Private hotel-to-hotel journeys.",
-  "lead": "Plan the next part of your Umrah journey with a private transfer from your Makkah hotel to Madinah. Request a quote for your preferred date and group size.",
+  "lead": "Travel from your Makkah hotel to your Madinah hotel in a private vehicle, at the time that suits your prayers and your group.",
   "image": "/assets/photos/madinah.webp",
   "image_alt": "Al-Masjid an-Nabawi in Madinah at sunset",
   "pickup": "Makkah hotel",
   "destination": "Madinah hotel",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "About 420–450 km"
+    },
+    {
+      "label": "Usual drive",
+      "value": "4.5 to 5 hours, plus breaks"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## Hotel to hotel, without changing vehicles\n\nThe journey from Makkah to Madinah is long enough that comfort matters. A private transfer keeps your family together, carries your bags and stops when you have agreed it should.\n\n## Choosing your departure time\n\nPick a time after the prayer you want to attend at Masjid al-Haram and allow time to check out. Roads close to the Haram are often restricted, so we agree a pickup point the vehicle can actually reach. If you need to be in Madinah by a certain time, tell us when you enquire.\n\n## Breaks on the way\n\nThere are service areas along the highway. Say how often you would like to stop for prayer, food and toilets, especially with children or elderly passengers.\n\n## Car or train?\n\nThe Haramain high speed railway also links the two cities. It is quicker, while a private car goes from door to door and saves you moving luggage through two stations. You can also book only the [ride to or from the station](/routes/haramain-station-transfers/).\n\n## What to send us\n\n* Both hotel names or map locations\n* Date and preferred departure time\n* Passengers and large bags\n* Stops or accessibility needs\n\n[See fares](/fares/) · [Vehicles](/fleet/)",
+  "faqs": [
+    {
+      "question": "How long does it take from Makkah to Madinah by car?",
+      "answer": "Usually about 4.5 to 5 hours for roughly 420 to 450 km, plus any breaks. Traffic around both cities can add time."
+    },
+    {
+      "question": "Can we stop for prayer on the way?",
+      "answer": "Yes. Tell us before you travel so that stops are part of the plan."
+    },
+    {
+      "question": "Can we visit a place on the route?",
+      "answer": "Ask when you enquire. A detour adds distance and time, so it needs to be agreed with the fare."
+    }
+  ],
   "order": 2,
-  "published": true,
-  "body": "## A journey planned around your group\n\nShare the full names or map locations of both hotels, your preferred departure time, and your passenger and luggage details. Tell us about children, elderly passengers or accessibility needs before booking so we can check what can be arranged.\n\n## Allow time for the road ahead\n\nTravel time depends on traffic, pickup access and any agreed stops. If you need to arrive by a particular time, include it in your enquiry. Rest stops, extra stops and any additional charges must be agreed before you confirm.\n\n## What to include in your enquiry\n\n* Makkah pickup hotel and Madinah drop-off hotel\n* Preferred departure date and time\n* Passenger and luggage count\n* Rest stops or other requirements to discuss\n\n## How much does this transfer cost?\n\nYour quote depends on the journey date, vehicle availability, number of passengers, luggage and requested stops. We confirm the total fare and what it includes before you book. No fare is fixed by submitting the enquiry form.\n\n[Read how booking confirmation works](/booking-terms/)"
+  "published": true
 }
