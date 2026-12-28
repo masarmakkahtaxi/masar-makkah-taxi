@@ -1,0 +1,15 @@
+{
+  "title": "Services",
+  "heading": "Transport for every part of your Umrah journey",
+  "lead": "Tell us what you need. We confirm availability and the total fare before you book.",
+  "seo_title": "Umrah Transport Services | Masar Makkah Taxi",
+  "seo_description": "Airport transfers, Makkah and Madinah journeys, Ziyarat visits and group transport. Request a quote on WhatsApp.",
+  "items": [
+    { "icon": "plane", "title": "Airport transfers", "text": "Pickups and drop-offs for Jeddah, Madinah and Taif airports. Share your flight number so arrival can be planned." },
+    { "icon": "route", "title": "Makkah and Madinah transfers", "text": "Private hotel-to-hotel journeys between the two holy cities, with your requested stops agreed in advance." },
+    { "icon": "mosque", "title": "Ziyarat visits", "text": "Visit places of interest in Makkah and Madinah. Tell us where you want to go and how long you have." },
+    { "icon": "pin", "title": "Taif and day trips", "text": "Return trips from Makkah or Jeddah, planned around the stops you choose." },
+    { "icon": "train", "title": "Train station transfers", "text": "Rides between your hotel and the Haramain high speed railway station." },
+    { "icon": "group", "title": "Families and groups", "text": "Larger vehicles for families and Umrah groups. Tell us your passenger and luggage numbers." }
+  ]
+}

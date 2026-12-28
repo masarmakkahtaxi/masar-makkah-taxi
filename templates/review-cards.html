@@ -1,0 +1,10 @@
+<div class="card-grid">
+{%- for review in reviews['items'] %}
+  <blockquote class="review">
+    {%- if review.stars %}<p class="stars" aria-label="{{ review.stars }} out of 5 stars">{{ '★' * review.stars }}</p>{% endif %}
+    <p>{{ review.text }}</p>
+    <footer><strong class="notranslate">{{ review.name }}</strong>{% if review.source %} · {{ review.source }}{% endif %}</footer>
+  </blockquote>
+{%- endfor %}
+</div>
+{%- if settings.google_reviews_url %}<p class="centre"><a class="button outline" href="{{ settings.google_reviews_url }}" target="_blank" rel="noopener noreferrer">See our reviews on Google</a></p>{% endif %}

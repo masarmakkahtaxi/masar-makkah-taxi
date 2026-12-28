@@ -1,0 +1,9 @@
+<div class="card-grid tours">
+{%- for tour in tours['items'] %}
+<article class="tour-card">
+  {%- if tour.image %}<img src="{{ tour.image }}" alt="{{ tour.image_alt or tour.title }}" loading="lazy" width="600" height="400">{% endif %}
+  <div><h3>{{ tour.title }}</h3><p>{{ tour.text }}</p>
+  <a class="button small wa" href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, I would like to ask about: {{ tour.title }}.">{{ texts.tour_button }}</a></div>
+</article>
+{%- endfor %}
+</div>

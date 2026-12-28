@@ -1,0 +1,7 @@
+<section class="subhero"><div class="wrap"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/blog/">Travel guides</a> / {{ data.title }}</p>{% if data.category %}<p class="eyebrow">{{ data.category }}</p>{% endif %}<h1>{{ data.title }}</h1><p class="lead">{{ data.excerpt }}</p><p class="meta">{{ data.author or settings.business_name }} · {{ data.date_text }}{% if data.updated_text %} · Updated {{ data.updated_text }}{% endif %} · {{ data.minutes }} min read</p></div></section>
+<article class="section wrap narrow prose">
+{%- if data.image %}<figure class="post-cover"><img src="{{ data.image }}" alt="{{ data.image_alt }}" width="1536" height="1024">{% if data.image_caption %}<figcaption>{{ data.image_caption }}</figcaption>{% endif %}</figure>{% endif %}
+{{ data.body | markdown }}
+{%- if data.related %}<h2>Related transfers</h2><ul>{% for route in data.related %}<li><a href="/routes/{{ route.slug }}/">{{ route.title }}</a></li>{% endfor %}</ul>{% endif %}
+</article>
+{% include 'cta.html' %}

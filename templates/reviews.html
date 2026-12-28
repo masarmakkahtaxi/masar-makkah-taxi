@@ -1,0 +1,9 @@
+{% include 'subhero.html' %}
+<section class="section wrap">
+{%- if reviews['items'] %}
+{% include 'review-cards.html' %}
+{%- else %}
+<div class="empty"><h2>{{ texts.review_empty_heading }}</h2><p>{{ texts.review_empty_text }}</p><a class="button wa" href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, here is my feedback about my journey:">{{ texts.review_button }}</a></div>
+{%- endif %}
+</section>
+{% include 'cta.html' %}

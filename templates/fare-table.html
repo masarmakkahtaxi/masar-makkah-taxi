@@ -1,0 +1,22 @@
+{%- if has_prices %}
+<div class="currency" hidden><button type="button" data-currency="SAR" aria-pressed="true">SAR</button><button type="button" data-currency="USD" aria-pressed="false">USD</button></div>
+<div class="table-scroll" role="region" aria-label="Fares by route and vehicle" tabindex="0">
+<table class="fares">
+  <thead><tr><th scope="col">Route</th>{% for c in fare_columns %}<th scope="col"><span class="notranslate">{{ c.name }}</span>{% if c.passengers %}<small>{{ c.passengers }} seats</small>{% endif %}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {%- for row in fare_rows %}
+    <tr><th scope="row">{{ row.route }}</th>
+    {%- for cell in row.cells %}<td data-label="{{ cell.vehicle }}">{% if cell.price %}<span class="notranslate" data-sar="{{ cell.price }}">SAR {{ cell.price }}</span>{% else %}<a href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, what is the fare for {{ row.route }} in a {{ cell.vehicle }}?">Ask</a>{% endif %}</td>{% endfor %}
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+{%- else %}
+<ul class="fare-list">
+{%- for row in fare_rows %}
+  <li><span>{{ row.route }}</span><a class="button small outline" href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, what is the fare for {{ row.route }}?">{{ texts.fare_button }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- if fares.note %}<p class="fare-note">{{ fares.note }}</p>{% endif %}

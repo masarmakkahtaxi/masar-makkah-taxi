@@ -1,0 +1,16 @@
+<section class="subhero"><div class="wrap"><p class="breadcrumbs"><a href="/">Home</a> / Travel guides</p><p class="eyebrow">{{ settings.business_name }}</p><h1>{{ blog.heading }}</h1><p class="lead">{{ blog.intro }}</p></div></section>
+<section class="section wrap">
+{%- if posts %}
+<div class="card-grid">
+{%- for post in posts %}
+<article class="post-card">
+  {%- if post.image %}<img src="{{ post.image }}" alt="{{ post.image_alt }}" loading="lazy" width="600" height="360">{% endif %}
+  <div><p class="meta">{{ post.date_text }} · {{ post.minutes }} min read</p><h2><a href="/blog/{{ post.slug }}/">{{ post.title }}</a></h2><p>{{ post.excerpt }}</p></div>
+</article>
+{%- endfor %}
+</div>
+{%- else %}
+<div class="empty"><h2>{{ blog.empty_heading }}</h2><p>{{ blog.empty_text }}</p><a class="button" href="/#quote">Get a quote</a></div>
+{%- endif %}
+</section>
+{% include 'cta.html' %}

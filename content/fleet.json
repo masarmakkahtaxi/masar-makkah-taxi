@@ -1,0 +1,14 @@
+{
+  "title": "Vehicles",
+  "heading": "Choose your vehicle",
+  "lead": "From a sedan for a couple to a coach for your whole group.",
+  "seo_title": "Our Vehicles: Sedan, Van, SUV and Coach | Masar Makkah Taxi",
+  "seo_description": "Toyota Camry, Hyundai Staria, GMC Yukon, Toyota Hiace and Coaster for Umrah transfers. Request a quote on WhatsApp.",
+  "items": [
+    { "name": "Toyota Camry", "image": "/assets/photos/camry.webp", "type": "Sedan", "art": "sedan", "passengers": "Up to 4", "bags": "2 to 3", "description": "A comfortable choice for couples and small families.", "fare_column": "camry", "published": true },
+    { "name": "Hyundai Staria", "type": "Family van", "art": "van", "passengers": "Up to 7", "bags": "4 to 5", "description": "Extra room for families travelling with luggage.", "fare_column": "staria", "published": true },
+    { "name": "GMC Yukon", "image": "/assets/photos/yukon.webp", "type": "Large SUV", "art": "suv", "passengers": "Up to 6", "bags": "4 to 5", "description": "A spacious, higher-comfort ride.", "fare_column": "yukon", "published": true },
+    { "name": "Toyota Hiace", "type": "Minibus", "art": "minibus", "passengers": "Up to 10", "bags": "Up to 10", "description": "For larger families and small groups.", "fare_column": "hiace", "published": true },
+    { "name": "Toyota Coaster", "image": "/assets/photos/coaster.webp", "type": "Group coach", "art": "coach", "passengers": "Up to 20", "bags": "Ask us", "description": "For Umrah groups travelling together.", "fare_column": "coaster", "published": true }
+  ]
+}

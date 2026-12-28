@@ -4,11 +4,11 @@
   "eyebrow": "Private Umrah taxis & airport transfers",
   "heading": "Private taxis for\nyour Umrah journey.",
   "intro": "Jeddah airport pickups and comfortable transfers between Makkah and Madinah, arranged before you arrive.",
-  "image_note": "Illustrative image · Vehicle confirmed with your quote",
+  "image_note": "",
   "quote_heading": "Where would you like to go?",
   "routes_heading": "Your main Umrah routes",
   "routes_intro": "Airport pickups, hotel transfers and journeys between the holy cities.",
-  "comfort_caption": "Illustrative interior · Vehicle and luggage capacity confirmed before booking",
+  "comfort_caption": "",
   "comfort_heading": "Know the details\nbefore you travel.",
   "steps_heading": "A simple way to arrange your ride",
   "faq_heading": "Before you travel",
@@ -41,5 +41,18 @@
       "title": "Confirm your transfer",
       "text": "Accept the quote and receive pickup details."
     }
-  ]
+  ],
+  "popular": ["Makkah Ziyarat", "Madinah Ziyarat", "Taif day trip", "Miqat stop", "Group transport"],
+  "services_heading": "How we can help",
+  "services_intro": "Airport pickups, holy city transfers and Ziyarat visits, arranged on WhatsApp.",
+  "fares_heading": "Popular routes and fares",
+  "fares_intro": "Choose your route and ask for the fare for your date.",
+  "fleet_heading": "Choose your vehicle",
+  "fleet_intro": "Capacity depends on your luggage, so tell us what you are bringing.",
+  "gallery_heading": "Photos from our service",
+  "video_heading": "See our service",
+  "video_url": "",
+  "reviews_heading": "What our passengers say",
+  "tours_heading": "Popular tours",
+  "tours_intro": "Private transport for Ziyarat visits and day trips."
 }

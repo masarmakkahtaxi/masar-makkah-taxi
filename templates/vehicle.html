@@ -1,0 +1,26 @@
+{%- from 'vehicle-art.html' import vehicle_art -%}
+<section class="subhero"><div class="wrap"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/fleet/">Vehicles</a> / {{ data.name }}</p><p class="eyebrow">{{ data.type }}</p><h1 class="notranslate">{{ data.name }}</h1>{% if data.description %}<p class="lead">{{ data.description }}</p>{% endif %}<a class="button" href="/?{{ {'vehicle': data.name} | urlencode }}#quote">{{ texts.vehicle_button }}</a></div></section>
+<section class="section wrap article-grid">
+  <div class="vehicle-main">{% if data.image %}<img src="{{ data.image }}" alt="{{ data.name }}" width="1200" height="720">{% else %}{{ vehicle_art(data.art) }}{% endif %}</div>
+  <aside class="side-card"><h2>Capacity</h2>
+    <ul class="checklist">
+      {%- if data.passengers %}<li>{{ data.passengers }} passengers</li>{% endif %}
+      {%- if data.bags %}<li>{{ data.bags }} large bags</li>{% endif %}
+      <li>{{ texts.vehicle_note }}</li>
+    </ul>
+    <p><a class="text-link" href="/fleet/">See all vehicles</a></p>
+  </aside>
+</section>
+{%- set column = namespace(index=none) %}
+{%- for c in fare_columns %}{% if c.key == data.fare_column %}{% set column.index = loop.index0 %}{% endif %}{% endfor %}
+{%- if column.index is not none and fare_rows %}
+<section class="section tinted"><div class="wrap narrow">
+  <div class="section-heading"><h2>{{ texts.vehicle_fares_heading }}</h2></div>
+  <ul class="fare-list single">
+  {%- for row in fare_rows %}
+    <li><span>{{ row.route }}</span>{% if row.cells[column.index].price %}<strong class="notranslate">SAR {{ row.cells[column.index].price }}</strong>{% else %}<a class="button small outline" href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, what is the fare for {{ row.route }} in a {{ data.name }}?">{{ texts.fare_button }}</a>{% endif %}</li>
+  {%- endfor %}
+  </ul>
+</div></section>
+{%- endif %}
+{% include 'cta.html' %}

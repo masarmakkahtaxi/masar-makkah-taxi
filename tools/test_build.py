@@ -41,7 +41,7 @@ class ContentPublishingTests(unittest.TestCase):
  def test_new_route_and_location_prefill(self):
   data=json.loads((self.repo/'content/routes/makkah-to-madinah.json').read_text());data.update(slug='taif-to-makkah',title='Taif to Makkah',heading='Taif to Makkah Taxi',pickup='Taif hotel',destination='Makkah hotel')
   (self.repo/'content/routes/taif-to-makkah.json').write_text(json.dumps(data));self.build()
-  self.assertIn('<option>Taif hotel</option>',self.output())
+  self.assertIn('<option value="Taif hotel">Taif hotel</option>',self.output())
   self.assertIn('/routes/taif-to-makkah/',self.output('routes/index.html'))
   self.assertIn('pickup=Taif+hotel',self.output('routes/taif-to-makkah/index.html'))
  def test_broken_image_and_path_conflict_block_publication(self):
@@ -51,5 +51,30 @@ class ContentPublishingTests(unittest.TestCase):
   self.edit('routes/makkah-to-madinah.json',slug='makkah-madinah-transfer');self.build(False)
   self.edit('settings.json',redirects=[{'from':'/routes/makkah-to-madinah/','to':'/routes/makkah-madinah-transfer/'}]);self.build()
   self.assertIn('/routes/makkah-to-madinah/ /routes/makkah-madinah-transfer/ 301',self.output('_redirects'))
+
+ def test_fares_show_ask_until_a_price_is_entered(self):
+  self.build();self.assertIn('Get fare',self.output('fares/index.html'))
+  self.assertNotIn('data-sar',self.output('fares/index.html'))
+  self.edit('fares.json',rows=[{'route':'Makkah to Madinah','price_camry':350}]);self.build()
+  html=self.output('fares/index.html')
+  self.assertIn('data-sar="350"',html);self.assertIn('>Ask</a>',html)
+ def test_optional_sections_hidden_until_filled_and_fields_omitted_by_editor(self):
+  self.edit('gallery.json',items=[]);self.build()
+  self.assertNotIn('id="photos"',self.output());self.assertNotIn('id="reviews"',self.output())
+  self.edit('reviews.json',items=[{'name':'Test Person','text':'Test review'}])
+  self.edit('gallery.json',items=[{'image':'/assets/hero.webp'}])
+  self.edit('fleet.json',items=[{'name':'Test car','type':'Sedan'}]);self.build()
+  html=self.output();self.assertIn('id="photos"',html);self.assertIn('Test review',html);self.assertIn('Test car',html)
+  (self.repo/'content/gallery.json').write_text('{}');(self.repo/'content/reviews.json').write_text('{}');self.build()
+ def test_guides_publish_and_stay_hidden_while_drafts(self):
+  self.build()
+  self.assertNotIn('/blog/',self.output('sitemap.xml'));self.assertIn('noindex',self.output('blog/index.html'))
+  self.edit('blog/what-to-share-before-booking.json',published=True);self.build()
+  self.assertIn('/blog/what-to-share-before-booking/',self.output('sitemap.xml'))
+  self.assertIn('href="/blog/"',self.output())
+ def test_bad_video_link_blocks_publication(self):
+  self.edit('home.json',video_url='https://youtu.be/abcdefghijk');self.build()
+  self.assertIn('youtube-nocookie.com/embed/abcdefghijk',self.output())
+  self.edit('home.json',video_url='https://example.com/video');self.build(False)
 
 if __name__=='__main__':unittest.main(verbosity=2)

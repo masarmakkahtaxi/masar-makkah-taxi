@@ -1,0 +1,19 @@
+{%- from 'icons.html' import icon -%}
+{%- from 'vehicle-art.html' import vehicle_art -%}
+<div class="card-grid">
+{%- for v in fleet['items'] %}
+<article class="fleet-card">
+  <div class="fleet-picture">{% if v.image %}<img src="{{ v.image }}" alt="{{ v.name }}" loading="lazy" width="600" height="360">{% else %}{{ vehicle_art(v.art) }}{% endif %}</div>
+  <div class="fleet-text">
+    <p class="fleet-type">{{ v.type }}</p>
+    <h3 class="notranslate"><a href="/fleet/{{ v.slug }}/">{{ v.name }}</a></h3>
+    <ul class="specs">
+      {%- if v.passengers %}<li>{{ icon('group') }}<span>{{ v.passengers }} passengers</span></li>{% endif %}
+      {%- if v.bags %}<li>{{ icon('bag') }}<span>{{ v.bags }} large bags</span></li>{% endif %}
+    </ul>
+    {%- if v.description %}<p>{{ v.description }}</p>{% endif %}
+    <div class="card-actions"><a class="button small" href="/?{{ {'vehicle': v.name} | urlencode }}#quote">{{ texts.vehicle_button }}</a><a class="text-link" href="/fleet/{{ v.slug }}/">{{ texts.vehicle_link }}</a></div>
+  </div>
+</article>
+{%- endfor %}
+</div>

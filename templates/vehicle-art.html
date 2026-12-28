@@ -1,0 +1,24 @@
+{% macro vehicle_art(kind) -%}
+<svg aria-hidden="true" class="vehicle-art" viewBox="0 0 240 100">
+<path class="v-road" d="M4 90h232"></path>
+{%- if kind == 'van' -%}
+<path class="v-body" d="M10 70V42c2-16 14-23 32-23h108c22 0 34 11 48 27l20 6c9 3 13 8 13 16v2c0 3-2 4-6 4H14c-3 0-4-1-4-4Z"></path>
+<path class="v-glass" d="M21 28h34v20H21zM61 27h45v21H61zM112 27h41v21h-41zM159 28c14 1 23 9 35 20h-35z"></path>
+{%- elif kind == 'suv' -%}
+<path class="v-body" d="M10 70l1-40c0-6 4-9 11-9h118c5 0 8 2 11 6l17 19 50 4c8 1 12 5 12 12l1 8c0 3-2 4-6 4H14c-3 0-4-1-4-4Z"></path>
+<path class="v-glass" d="M18 28h34v19H18zM58 28h40v19H58zM104 28h35l17 19h-52z"></path>
+{%- elif kind == 'minibus' -%}
+<path class="v-body" d="M10 70V22c1-7 6-10 14-10h152c9 0 15 4 20 11l22 25c9 3 12 8 12 15v7c0 3-2 4-6 4H14c-3 0-4-1-4-4Z"></path>
+<path class="v-glass" d="M18 21h34v24H18zM58 21h34v24H58zM98 21h34v24H98zM138 21h32v24h-32zM178 21h10l24 26h-34z"></path>
+{%- elif kind == 'coach' -%}
+<path class="v-body" d="M8 70V17c1-6 5-9 12-9h190c11 0 17 6 18 15l4 39v8c0 3-2 4-6 4H12c-3 0-4-1-4-4Z"></path>
+<path class="v-glass" d="M16 19h24v23H16zM46 19h24v23H46zM76 19h24v23H76zM106 19h24v23h-24zM136 19h24v23h-24zM166 19h24v23h-24zM196 19h19c5 1 7 4 7 9l2 18h-28z"></path>
+{%- else -%}
+<path class="v-body" d="M10 70l2-13c1-6 5-8 13-9l37-4 27-20c3-2 6-3 11-3h48c6 0 10 2 15 6l22 18 33 5c9 2 13 5 13 12l1 8c0 3-2 4-6 4H14c-3 0-4-1-4-4Z"></path>
+<path class="v-glass" d="M70 44l22-17c2-1 4-2 8-2h18v19zM124 25h22c4 0 7 1 11 4l18 15h-51z"></path>
+{%- endif -%}
+<path class="v-trim" d="M14 60h212"></path>
+<circle class="v-tyre" cx="54" cy="74" r="15"></circle><circle class="v-hub" cx="54" cy="74" r="6"></circle>
+<circle class="v-tyre" cx="188" cy="74" r="15"></circle><circle class="v-hub" cx="188" cy="74" r="6"></circle>
+</svg>
+{%- endmacro %}

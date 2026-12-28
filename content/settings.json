@@ -11,5 +11,6 @@
   "footer_note": "All journeys are subject to availability and confirmation.",
   "cta_title": "Your next journey starts here. ",
   "cta_text": "Tell us your route and travel date. We will check availability and send a quote.",
-  "cta_button": "Get a WhatsApp quote"
+  "cta_button": "Get a WhatsApp quote",
+  "show_translate": true
 }

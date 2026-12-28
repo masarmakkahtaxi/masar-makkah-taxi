@@ -1,0 +1,20 @@
+{
+  "title": "Fares",
+  "heading": "Routes and fares",
+  "lead": "Find your route, then confirm the fare for your date on WhatsApp.",
+  "seo_title": "Umrah Taxi Fares: Jeddah, Makkah and Madinah | Masar Makkah Taxi",
+  "seo_description": "Ask for Umrah taxi fares between Jeddah Airport, Makkah, Madinah and Taif by route and vehicle.",
+  "show_on_home": true,
+  "note": "Fares are per vehicle, per trip. Your written quote confirms the total before you book.",
+  "rows": [
+    { "route": "Jeddah Airport to Makkah hotel" },
+    { "route": "Makkah hotel to Jeddah Airport" },
+    { "route": "Jeddah Airport to Madinah hotel" },
+    { "route": "Makkah to Madinah" },
+    { "route": "Madinah Airport to Madinah hotel" },
+    { "route": "Makkah Ziyarat" },
+    { "route": "Madinah Ziyarat" },
+    { "route": "Makkah to Taif and return" },
+    { "route": "Hotel to Haramain train station" }
+  ]
+}

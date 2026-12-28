@@ -30,12 +30,43 @@
       if (menu && nav.classList.contains('is-open')) { menu.click(); menu.focus(); }
     }
   });
+  document.querySelectorAll('.submenu-toggle').forEach(button => button.addEventListener('click', () => {
+    const open = button.parentElement.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+  }));
   document.querySelectorAll('[data-whatsapp]').forEach(a => {
     const message = a.dataset.message || 'Hello ' + (config.businessName || 'Masar Makkah Taxi') + ', I would like a quote for a private transfer.';
     if (ready) { a.href = link(message); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     a.addEventListener('click', e => { if (!ready) { e.preventDefault(); status(unavailable); } });
   });
   document.querySelectorAll('[data-contact-number]').forEach(el => { el.textContent = ready ? '+' + number : 'WhatsApp booking opens soon'; });
+  // Free automatic translation menu (GTranslate). Loaded only when the editor setting is on.
+  if (document.querySelector('.gtranslate_wrapper')) {
+    window.gtranslateSettings = {
+      default_language: 'en',
+      languages: ['en', 'ar', 'ur', 'id', 'ms', 'tr', 'bn', 'fr'],
+      native_language_names: true,
+      wrapper_selector: '.gtranslate_wrapper'
+    };
+    const widget = document.createElement('script');
+    widget.src = 'https://cdn.gtranslate.net/widgets/latest/dropdown.js';
+    widget.defer = true;
+    document.body.appendChild(widget);
+  }
+  // SAR / USD switch on the fare table. The riyal is pegged at 3.75 to the dollar.
+  const currency = document.querySelector('.currency');
+  if (currency) {
+    currency.hidden = false;
+    currency.addEventListener('click', e => {
+      const choice = e.target.closest('[data-currency]');
+      if (!choice) return;
+      const usd = choice.dataset.currency === 'USD';
+      currency.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === choice)));
+      document.querySelectorAll('[data-sar]').forEach(el => {
+        el.textContent = usd ? 'USD ' + Math.round(el.dataset.sar / 3.75) : 'SAR ' + el.dataset.sar;
+      });
+    });
+  }
   const form = document.querySelector('#quote-form');
   if (!form) return;
   form.querySelector('fieldset').disabled = false;
@@ -51,7 +82,8 @@
   }
   travelDate.min = saudiNow().date;
   function validateJourney() {
-    destination.setCustomValidity(pickup.value === destination.value ? 'Please choose different pickup and destination locations.' : '');
+    const same = pickup.value === destination.value && pickup.value !== 'Other location';
+    destination.setCustomValidity(same ? 'Please choose different pickup and destination locations.' : '');
     const now = saudiNow();
     travelDate.min = now.date;
     travelTime.setCustomValidity(travelDate.value === now.date && travelTime.value && travelTime.value <= now.time ? 'Please choose a future pickup time in Saudi Arabia.' : '');
@@ -59,7 +91,7 @@
   form.addEventListener('input', validateJourney);
   form.addEventListener('change', validateJourney);
   const params = new URLSearchParams(location.search);
-  ['pickup','destination'].forEach(name => {
+  ['pickup','destination','vehicle'].forEach(name => {
     const value = params.get(name);
     if ([...form.elements[name].options].some(o => o.value === value)) form.elements[name].value = value;
   });
@@ -75,6 +107,7 @@
       '', 'Pickup: ' + data.get('pickup'), 'Destination: ' + data.get('destination'),
       'Date: ' + data.get('date'), 'Time: ' + data.get('time') + ' (Saudi Arabia time, UTC+3)',
       'Passengers: ' + data.get('passengers'), 'Large bags: ' + data.get('bags'),
+      'Vehicle: ' + data.get('vehicle'),
       'Flight number: ' + (String(data.get('flight') || '').trim() || 'Not provided'),
       '', 'Please confirm availability, vehicle, total fare and pickup details.'
     ].join('\n');

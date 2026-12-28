@@ -1,167 +1,475 @@
 """Render editable CMS content into a checked static site. No runtime server."""
-from pathlib import Path
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from hashlib import sha256
 from html import escape
-from urllib.parse import urlencode, urlsplit, unquote
 from html.parser import HTMLParser
-import json,re,shutil,sys
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
+import json
+import re
+import shutil
+import sys
+
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
-from markupsafe import Markup
 from markdown_it import MarkdownIt
+from markupsafe import Markup
 
-ROOT=Path(__file__).resolve().parents[1]
-CONTENT=ROOT/'content'
-OUTPUT=ROOT/'dist'
-STAGING=ROOT/'.build'
-def load(path):
- return json.loads((CONTENT/path).read_text(encoding='utf-8'))
-def required(obj,*keys):
- for key in keys:
-  if not isinstance(obj.get(key),str) or not obj[key].strip():
-   raise ValueError(f'Missing required text field: {key}')
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT = ROOT / 'content'
+OUTPUT = ROOT / 'dist'
+STAGING = ROOT / '.build'
+SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
+# Fare columns. Each matches a "fare column" choice on a vehicle and a price field on a fare row.
+FARE_COLUMNS = ('camry', 'staria', 'yukon', 'hiace', 'coaster')
+RESERVED_SLUGS = ('routes', 'contact', '404', 'assets', 'admin', 'fares', 'fleet', 'services', 'blog', 'tours', 'reviews')
+
+
+def load(path, default=None):
+    file = CONTENT / path
+    if default is not None and not file.exists():
+        return dict(default)
+    return json.loads(file.read_text(encoding='utf-8'))
+
+
+def required(obj, *keys):
+    for key in keys:
+        if not isinstance(obj.get(key), str) or not obj[key].strip():
+            raise ValueError(f'Missing required text field: {key}')
+
+
+def with_defaults(obj, **defaults):
+    """Pages CMS leaves empty optional fields out of the file, so fill them back in."""
+    for key, value in defaults.items():
+        if obj.get(key) is None:
+            obj[key] = value
+    return obj
+
+
+def items(obj, key='items'):
+    return [item for item in (obj.get(key) or []) if item]
+
+
+def check_slug(entry, name):
+    if not SLUG.fullmatch(entry['slug']):
+        raise ValueError(f'{name}: use a URL slug such as jeddah-airport-transfer')
+
+
 def collection(name):
- result=[]
- for file in sorted((CONTENT/name).glob('*.json')):
-  entry=json.loads(file.read_text(encoding='utf-8'))
-  required(entry,'slug','title','heading','seo_title','seo_description','body')
-  if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',entry['slug']):
-   raise ValueError(f'{file.name}: use a URL slug such as jeddah-airport-transfer')
-  if entry.get('published',False):result.append(entry)
- return result
+    result = []
+    for file in sorted((CONTENT / name).glob('*.json')):
+        entry = json.loads(file.read_text(encoding='utf-8'))
+        required(entry, 'slug', 'title', 'heading', 'seo_title', 'seo_description', 'body')
+        check_slug(entry, file.name)
+        if entry.get('published', False):
+            result.append(entry)
+    return result
 
-markdown=MarkdownIt('commonmark',{'html':False,'breaks':False})
+
+def blog_posts():
+    posts = []
+    for file in sorted((CONTENT / 'blog').glob('*.json')):
+        post = json.loads(file.read_text(encoding='utf-8'))
+        if not post.get('published', False):
+            continue
+        required(post, 'slug', 'title', 'excerpt', 'date', 'seo_title', 'seo_description', 'body')
+        check_slug(post, file.name)
+        with_defaults(post, category='', updated='', author='', image='', image_alt='',
+                      image_caption='', related_routes=[])
+        for key in ('date', 'updated'):
+            if post[key]:
+                try:
+                    post[key + '_text'] = date.fromisoformat(post[key]).strftime('%d %B %Y').lstrip('0')
+                except ValueError:
+                    raise ValueError(f'{file.name}: {key} must look like 2026-01-31')
+        with_defaults(post, updated_text='')
+        if post['image'] and not post['image_alt']:
+            raise ValueError(f'{file.name}: describe the cover image')
+        post['minutes'] = max(1, round(len(post['body'].split()) / 200))
+        posts.append(post)
+    return sorted(posts, key=lambda p: (p['date'], p['slug']), reverse=True)
+
+
+markdown = MarkdownIt('commonmark', {'html': False, 'breaks': False})
+
+
 def render_markdown(text):
- # Each page already has one H1. Body headings start at H2.
- tokens=markdown.parse(str(text or ''))
- for token in tokens:
-  if token.type in ('heading_open','heading_close') and token.tag=='h1':token.tag='h2'
- return Markup(markdown.renderer.render(tokens,markdown.options,{}))
-env=Environment(loader=FileSystemLoader(ROOT/'templates'),autoescape=select_autoescape(['html']),undefined=StrictUndefined)
-env.filters['markdown']=render_markdown
-env.filters['multiline']=lambda value:Markup('<br>'.join(escape(x) for x in str(value).splitlines()))
+    # Each page already has one H1. Body headings start at H2.
+    tokens = markdown.parse(str(text or ''))
+    for token in tokens:
+        if token.type in ('heading_open', 'heading_close') and token.tag == 'h1':
+            token.tag = 'h2'
+    return Markup(markdown.renderer.render(tokens, markdown.options, {}))
+
+
+env = Environment(loader=FileSystemLoader(ROOT / 'templates'),
+                  autoescape=select_autoescape(['html']), undefined=StrictUndefined)
+env.filters['markdown'] = render_markdown
+env.filters['multiline'] = lambda value: Markup('<br>'.join(escape(x) for x in str(value).splitlines()))
+
+
+def youtube_id(url):
+    url = str(url or '').strip()
+    if not url:
+        return ''
+    parsed = urlsplit(url)
+    host = parsed.netloc.lower().removeprefix('www.').removeprefix('m.')
+    parts = parsed.path.strip('/').split('/')
+    video = ''
+    if host == 'youtu.be':
+        video = parts[0]
+    elif host == 'youtube.com':
+        if parts[0] == 'watch':
+            video = parse_qs(parsed.query).get('v', [''])[0]
+        elif parts[0] in ('shorts', 'embed', 'live') and len(parts) > 1:
+            video = parts[1]
+    if not re.fullmatch(r'[A-Za-z0-9_-]{11}', video):
+        raise ValueError('Video link must be a YouTube address, or left blank')
+    return video
+
+
+def price(value):
+    if value in (None, ''):
+        return None
+    number = float(value)
+    if number <= 0:
+        return None
+    return int(number) if number.is_integer() else round(number, 2)
+
 
 class PageCheck(HTMLParser):
- def __init__(self):
-  super().__init__();self.ids=set();self.refs=[];self.h1=0;self.title=False;self.description=False;self.canonical=None;self.schema=False;self.json_text=''
- def handle_starttag(self,tag,attrs):
-  a=dict(attrs)
-  if 'id' in a:
-   if a['id'] in self.ids:raise ValueError('Duplicate element ID: '+a['id'])
-   self.ids.add(a['id'])
-  if tag=='h1':self.h1+=1
-  if tag=='title':self.title=True
-  if tag=='meta' and a.get('name')=='description':self.description=bool(a.get('content'))
-  if tag=='link' and a.get('rel')=='canonical':self.canonical=a['href']
-  if tag=='img' and 'alt' not in a:raise ValueError('An image needs alt text')
-  for key in ('href','src'):
-   if key in a:self.refs.append(a[key])
-  if tag=='script' and a.get('type')=='application/ld+json':self.schema=True;self.json_text=''
- def handle_data(self,data):
-  if self.schema:self.json_text+=data
- def handle_endtag(self,tag):
-  if tag=='script' and self.schema:json.loads(self.json_text);self.schema=False
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.refs = []
+        self.h1 = 0
+        self.title = self.description = self.schema = False
+        self.canonical = None
+        self.json_text = ''
 
-def check_output(folder,domain):
- parsed={}
- for file in folder.rglob('*.html'):
-  parser=PageCheck();parser.feed(file.read_text());parsed[file.resolve()]=parser
-  if parser.h1!=1 or not parser.title or not parser.description or not parser.canonical:
-   raise ValueError(f'{file}: expected one H1, title, description and canonical URL')
- for file,parser in parsed.items():
-  for ref in parser.refs:
-   u=urlsplit(ref)
-   if u.scheme not in ('','http','https','mailto','tel'):raise ValueError(f'Unsupported link: {ref}')
-   if u.netloc and u.netloc!=urlsplit(domain).netloc:continue
-   if u.scheme in ('mailto','tel'):continue
-   # Canonical /404/ is intentionally not a routable page.
-   if u.path=='/404/' and file.name=='404.html':continue
-   target=(folder/unquote(u.path.lstrip('/'))) if u.path.startswith('/') else file.parent/unquote(u.path)
-   if not u.path:target=file
-   if target.is_dir():target/='index.html'
-   target=target.resolve()
-   if not target.is_relative_to(folder.resolve()) or not target.is_file():
-    raise ValueError(f'{file.name}: broken local link or image: {ref}')
-   if u.fragment and (target not in parsed or unquote(u.fragment) not in parsed[target].ids):
-    raise ValueError(f'{file.name}: missing link anchor: {ref}')
- return len(parsed)
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a:
+            if a['id'] in self.ids:
+                raise ValueError('Duplicate element ID: ' + a['id'])
+            self.ids.add(a['id'])
+        if tag == 'h1':
+            self.h1 += 1
+        if tag == 'title':
+            self.title = True
+        if tag == 'meta' and a.get('name') == 'description':
+            self.description = bool(a.get('content'))
+        if tag == 'link' and a.get('rel') == 'canonical':
+            self.canonical = a['href']
+        if tag == 'img' and 'alt' not in a:
+            raise ValueError('An image needs alt text')
+        for key in ('href', 'src'):
+            if key in a:
+                self.refs.append(a[key])
+        if tag == 'script' and a.get('type') == 'application/ld+json':
+            self.schema = True
+            self.json_text = ''
+
+    def handle_data(self, data):
+        if self.schema:
+            self.json_text += data
+
+    def handle_endtag(self, tag):
+        if tag == 'script' and self.schema:
+            json.loads(self.json_text)
+            self.schema = False
+
+
+def check_output(folder, domain):
+    parsed = {}
+    for file in folder.rglob('*.html'):
+        parser = PageCheck()
+        parser.feed(file.read_text(encoding='utf-8'))
+        parsed[file.resolve()] = parser
+        if parser.h1 != 1 or not parser.title or not parser.description or not parser.canonical:
+            raise ValueError(f'{file}: expected one H1, title, description and canonical URL')
+    for file, parser in parsed.items():
+        for ref in parser.refs:
+            u = urlsplit(ref)
+            if u.scheme not in ('', 'http', 'https', 'mailto', 'tel'):
+                raise ValueError(f'Unsupported link: {ref}')
+            if u.netloc and u.netloc != urlsplit(domain).netloc:
+                continue
+            if u.scheme in ('mailto', 'tel'):
+                continue
+            # Canonical /404/ is intentionally not a routable page.
+            if u.path == '/404/' and file.name == '404.html':
+                continue
+            target = (folder / unquote(u.path.lstrip('/'))) if u.path.startswith('/') else file.parent / unquote(u.path)
+            if not u.path:
+                target = file
+            if target.is_dir():
+                target /= 'index.html'
+            target = target.resolve()
+            if not target.is_relative_to(folder.resolve()) or not target.is_file():
+                raise ValueError(f'{file.name}: broken local link or image: {ref}')
+            if u.fragment and (target not in parsed or unquote(u.fragment) not in parsed[target].ids):
+                raise ValueError(f'{file.name}: missing link anchor: {ref}')
+    return len(parsed)
+
+
+def slugify(text):
+    return re.sub(r'[^a-z0-9]+', '-', str(text).lower()).strip('-')
+
+
+# Button labels and small wording. Editable in the dashboard under "Buttons and small text".
+TEXTS = {
+    'quote_button': 'Get a quote', 'form_button': 'Request a quote on WhatsApp',
+    'form_note': 'We confirm availability and the total fare before your booking.',
+    'popular_label': 'Popular requests', 'service_link': 'Ask about this', 'vehicle_button': 'Book this vehicle',
+    'vehicle_link': 'View details', 'tour_button': 'Ask about this tour', 'fare_button': 'Get fare',
+    'route_link': 'View route', 'route_box_title': 'Your journey, clearly agreed.',
+    'route_box_text': 'Share your route and travel date. We will check availability and send your quote on WhatsApp.',
+    'route_box_button': 'Request this transfer',
+    'route_box_points': ['Pickup location confirmed', 'Vehicle and capacity checked', 'Fare agreed before booking'],
+    'extra_places': [],
+    'vehicle_note': 'Fare agreed before booking', 'vehicle_fares_heading': 'Fares for this vehicle',
+    'review_empty_heading': 'Have you travelled with us?', 'review_empty_text': 'Send us your feedback on WhatsApp.',
+    'review_button': 'Share feedback', 'booking_soon': 'WhatsApp booking opens soon',
+    'contact_button': 'Enquire on WhatsApp',
+}
+
+
+def load_settings():
+    settings = load('settings.json')
+    required(settings, 'business_name', 'domain', 'logo', 'social_image')
+    with_defaults(settings, extra_navigation=[], redirects=[], show_translate=True, phone_number='',
+                  email='', address='', facebook_url='', instagram_url='', tiktok_url='',
+                  google_reviews_url='', whatsapp_number='')
+    settings['domain'] = settings['domain'].rstrip('/')
+    if not re.fullmatch(r'https://[a-z0-9.-]+', settings['domain']):
+        raise ValueError('Domain must be a plain https:// domain without a path')
+    for key in ('facebook_url', 'instagram_url', 'tiktok_url', 'google_reviews_url'):
+        settings[key] = settings[key].strip()
+        if settings[key] and not settings[key].startswith('https://'):
+            raise ValueError(f'{key} must start with https://, or be left blank')
+    settings['phone_number'] = settings['phone_number'].strip()
+    if settings['phone_number'] and not re.fullmatch(r'\+?[0-9 ]{8,18}', settings['phone_number']):
+        raise ValueError('Phone number may contain only digits, spaces and a leading +')
+    settings['phone_link'] = settings['phone_number'].replace(' ', '')
+    for item in settings['extra_navigation']:
+        required(item, 'label', 'url')
+        if not item['url'].startswith('/') or item['url'].startswith('//'):
+            raise ValueError('Navigation links must be local paths starting with /')
+    return settings
+
 
 def build():
- settings=load('settings.json');home=load('home.json');faqs=load('faqs.json')
- # Pages CMS omits optional fields when the editor leaves them empty.
- settings.setdefault('extra_navigation', [])
- settings.setdefault('redirects', [])
- required(settings,'business_name','domain','logo','social_image')
- domain=settings['domain'].rstrip('/');settings['domain']=domain
- if not re.fullmatch(r'https://[a-z0-9.-]+',domain):raise ValueError('Domain must be a plain https:// domain without a path')
- phone=re.sub(r'[\s+()-]','',str(settings.get('whatsapp_number') or ''))
- if phone and not re.fullmatch(r'9665\d{8}',phone):raise ValueError('WhatsApp must be blank or a Saudi mobile number: 9665 followed by 8 digits')
- routes=sorted(collection('routes'),key=lambda r:(r.get('order',999),r['title']))
- pages=collection('pages')
- for route in routes:required(route,'image','image_alt','pickup','destination','short','lead')
- for key in ('hero_image','comfort_image','hero_image_alt','comfort_image_alt','seo_title','seo_description'):required(home,key)
- if len(home['steps'])!=3 or len(home['benefits'])!=3:raise ValueError('The homepage template uses exactly three steps and benefits')
- for item in faqs['items']:required(item,'question','answer')
- for item in settings['extra_navigation']:
-  required(item,'label','url')
-  if not item['url'].startswith('/') or item['url'].startswith('//'):raise ValueError('Navigation links must be local paths starting with /')
- if STAGING.exists():shutil.rmtree(STAGING)
- shutil.copytree(ROOT/'public',STAGING)
- paths=[]
- context={'settings':settings,'home':home,'faqs':faqs,'routes':routes,'year':datetime.now(timezone.utc).year,'quote':None}
- org={'@context':'https://schema.org','@type':'Organization','name':settings['business_name'],'url':domain,'logo':domain+settings['logo']}
- def write(path,title,description,template,data=None,quote=None,noindex=False):
-  required({'title':title,'description':description},'title','description')
-  if path in paths:raise ValueError('Duplicate page URL: '+path)
-  paths.append(path)
-  ctx={**context,'data':data,'quote':quote}
-  content=env.get_template(template).render(**ctx)
-  schema=org
-  if template=='route.html':
-   schema=[org,{'@context':'https://schema.org','@type':'Service','name':data['title']+' private taxi transfer','provider':{'@type':'Organization','name':settings['business_name'],'url':domain},'areaServed':{'@type':'Country','name':'Saudi Arabia'},'url':domain+path}]
-  html=env.get_template('base.html').render(**ctx,content=content,title=title,description=description,path=path,schema=schema,noindex=noindex)
-  dest=STAGING/('404.html' if noindex else path.strip('/')+'/index.html' if path!='/' else 'index.html')
-  dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(html,encoding='utf-8')
- write('/',home['seo_title'],home['seo_description'],'home.html')
- for name in ('routes','contact'):
-  data=load(name+'.json');write('/'+name+'/',data['seo_title'],data['seo_description'],name+'.html',data)
- for route in routes:
-  quote='/?'+urlencode({'pickup':route['pickup'],'destination':route['destination']})+'#quote'
-  write('/routes/'+route['slug']+'/',route['seo_title'],route['seo_description'],'route.html',route,quote)
- for data in pages:
-  if data['slug'] in ('routes','contact','404','assets','admin'):raise ValueError('Reserved page slug: '+data['slug'])
-  write('/'+data['slug']+'/',data['seo_title'],data['seo_description'],'page.html',data)
- write('/404/','Page not found | '+settings['business_name'],'Find your way back to '+settings['business_name']+'.','404.html',noindex=True)
- paths.remove('/404/')
- (STAGING/'config.js').write_text('window.MASAR_CONFIG = Object.freeze('+json.dumps({'whatsappNumber':phone,'businessName':settings['business_name']})+');\n')
- # Extend the quote form with new route locations instead of losing route prefill.
- locations=list(dict.fromkeys(x for r in routes for x in (r['pickup'],r['destination'])))
- index=(STAGING/'index.html').read_text()
- for field in ('pickup','destination'):
-  pattern=r'(<select\b[^>]*\bname="'+field+r'"[^>]*>)(.*?)(</select>)'
-  def options(match):
-   current=match[2];extra=''.join('<option>'+escape(x)+'</option>' for x in locations if '>'+escape(x)+'</option>' not in current)
-   return match[1]+current+extra+match[3]
-  index=re.sub(pattern,options,index,flags=re.S)
- (STAGING/'index.html').write_text(index)
- (STAGING/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n')
- (STAGING/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+escape(domain+p)+'</loc></url>' for p in paths)+'</urlset>\n')
- redirects=['https://www.'+urlsplit(domain).netloc+'/* '+domain+'/:splat 301']
- sources=set()
- for r in settings['redirects']:
-  source=r['from'];target=r['to']
-  if not re.fullmatch(r'/(?:[a-z0-9-]+/)+',source) or source in paths or source in sources or target not in paths:
-   raise ValueError('Redirect needs a unique retired path and an existing live destination')
-  sources.add(source);redirects.append(source+' '+target+' 301')
- for old_path in load('protected-urls.json'):
-  if old_path not in paths and old_path not in sources:
-   raise ValueError('Existing published URL removed without a redirect: '+old_path)
- (STAGING/'_redirects').write_text('\n'.join(redirects)+'\n')
- count=check_output(STAGING,domain)
- if OUTPUT.exists():shutil.rmtree(OUTPUT)
- STAGING.rename(OUTPUT)
- print(f'PASS: built {len(paths)} pages plus 404; checked {count} HTML files, local links, images, metadata and structured data.')
+    settings = load_settings()
+    domain = settings['domain']
+    phone = re.sub(r'[\s+()-]', '', str(settings['whatsapp_number']))
+    if phone and not re.fullmatch(r'9665\d{8}', phone):
+        raise ValueError('WhatsApp must be blank or a Saudi mobile number: 9665 followed by 8 digits')
 
-if __name__=='__main__':
- try:build()
- except (ValueError,KeyError,TypeError) as error:
-  print('Build stopped:',error,file=sys.stderr);sys.exit(1)
+    home = load('home.json')
+    for key in ('hero_image', 'comfort_image', 'hero_image_alt', 'comfort_image_alt', 'seo_title', 'seo_description'):
+        required(home, key)
+    if len(home['steps']) != 3 or len(home['benefits']) != 3:
+        raise ValueError('The homepage template uses exactly three steps and benefits')
+    texts = with_defaults(load('texts.json', {}), **TEXTS)
+    with_defaults(home, popular=[], video_url='', image_note='', comfort_caption='',
+                  tours_heading='Popular tours', tours_intro='', video_heading='See our service',
+                  services_heading='How we can help', services_intro='',
+                  fares_heading='Routes and fares', fares_intro='',
+                  fleet_heading='Choose your vehicle', fleet_intro='',
+                  gallery_heading='Photos', reviews_heading='What our passengers say')
+    faqs = load('faqs.json')
+    for item in faqs['items']:
+        required(item, 'question', 'answer')
+
+    routes = sorted(collection('routes'), key=lambda r: (r.get('order', 999), r['title']))
+    for route in routes:
+        required(route, 'image', 'image_alt', 'pickup', 'destination', 'short', 'lead')
+    pages = collection('pages')
+    posts = blog_posts()
+
+    services = load('services.json')
+    services['items'] = items(services)
+    for item in services['items']:
+        required(item, 'title', 'text')
+        with_defaults(item, icon='car')
+        item['anchor'] = 'service-' + slugify(item['title'])
+
+    fleet = load('fleet.json')
+    fleet['items'] = [v for v in items(fleet) if v.get('published', True)]
+    for vehicle in fleet['items']:
+        required(vehicle, 'name', 'type')
+        with_defaults(vehicle, image='', art='sedan', passengers='', bags='', description='', fare_column='', slug='')
+        vehicle['slug'] = slugify(vehicle['slug'] or vehicle['name'])
+        if not vehicle['slug']:
+            raise ValueError('Each vehicle needs a name in English letters')
+
+    fares = load('fares.json')
+    with_defaults(fares, note='', show_on_home=True)
+    fare_columns = []
+    for key in FARE_COLUMNS:
+        vehicle = next((v for v in fleet['items'] if v['fare_column'] == key), None)
+        if vehicle:
+            fare_columns.append({'key': key, 'name': vehicle['name'], 'passengers': vehicle['passengers']})
+    fare_rows = []
+    for row in items(fares, 'rows'):
+        required(row, 'route')
+        cells = [{'vehicle': c['name'], 'price': price(row.get('price_' + c['key']))} for c in fare_columns]
+        fare_rows.append({'route': row['route'], 'cells': cells})
+    has_prices = any(cell['price'] for row in fare_rows for cell in row['cells'])
+
+    gallery = load('gallery.json', {'items': []})
+    gallery['items'] = [with_defaults(g, caption='', alt='') for g in items(gallery) if g.get('image')]
+    reviews = load('reviews.json', {'items': []})
+    reviews['items'] = items(reviews)
+    with_defaults(reviews, title='Reviews', heading='Passenger reviews',
+                  lead='Feedback from people who have travelled with us.',
+                  seo_title='Reviews | ' + settings['business_name'],
+                  seo_description='Passenger reviews of ' + settings['business_name'] + '.')
+    for review in reviews['items']:
+        required(review, 'name', 'text')
+        with_defaults(review, source='', stars=0)
+        review['stars'] = max(0, min(5, int(review['stars'] or 0)))
+
+    tours = load('tours.json', {'items': []})
+    tours['items'] = items(tours)
+    for tour in tours['items']:
+        required(tour, 'title', 'text')
+        with_defaults(tour, image='', image_alt='')
+
+    blog = with_defaults(load('blog-settings.json', {}),
+                         heading='Travel guides', intro='Practical help for planning your journey.',
+                         seo_title='Travel guides | ' + settings['business_name'],
+                         seo_description='Practical guides for planning private transfers in Saudi Arabia.',
+                         empty_heading='Guides are on the way',
+                         empty_text='In the meantime, send us your journey details.')
+
+    locations = list(dict.fromkeys(
+        ['Jeddah Airport', 'Makkah hotel', 'Madinah hotel', 'Madinah Airport', 'Jeddah city']
+        + [x for r in routes for x in (r['pickup'], r['destination'])]
+        + ['Makkah Ziyarat', 'Madinah Ziyarat', 'Taif'] + texts['extra_places'] + ['Other location']))
+
+    asset_version = sha256(b''.join((ROOT / 'public/assets' / name).read_bytes()
+                                    for name in ('style.css', 'app.js'))).hexdigest()[:10]
+
+    if STAGING.exists():
+        shutil.rmtree(STAGING)
+    shutil.copytree(ROOT / 'public', STAGING)
+
+    paths = []
+    hidden = set()
+    lastmod = {}
+    context = {
+        'texts': texts, 'tours': tours, 'settings': settings, 'home': home, 'faqs': faqs, 'routes': routes, 'services': services,
+        'fleet': fleet, 'fares': fares, 'fare_rows': fare_rows, 'fare_columns': fare_columns,
+        'has_prices': has_prices, 'gallery': gallery, 'reviews': reviews, 'blog': blog, 'posts': posts,
+        'locations': locations, 'video_id': youtube_id(home['video_url']),
+        'asset_version': asset_version, 'year': datetime.now(timezone.utc).year,
+    }
+    org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': settings['business_name'],
+           'url': domain, 'logo': domain + settings['logo']}
+
+    def write(path, title, description, template, data=None, quote=None, noindex=False, schema=None,
+              filename=None):
+        required({'title': title, 'description': description}, 'title', 'description')
+        if path in paths:
+            raise ValueError('Duplicate page URL: ' + path)
+        paths.append(path)
+        ctx = {**context, 'data': data, 'quote': quote, 'path': path}
+        content = env.get_template(template).render(**ctx)
+        html = env.get_template('base.html').render(
+            **ctx, content=content, title=title, description=description,
+            schema=[org, schema] if schema else org, noindex=noindex)
+        dest = STAGING / (filename or (path.strip('/') + '/index.html' if path != '/' else 'index.html'))
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(html, encoding='utf-8')
+        if noindex:
+            hidden.add(path)
+
+    write('/', home['seo_title'], home['seo_description'], 'home.html')
+    for name, template in (('routes', 'routes.html'), ('contact', 'contact.html'), ('fares', 'fares.html'),
+                           ('fleet', 'fleet.html'), ('services', 'services.html')):
+        data = load(name + '.json')
+        required(data, 'heading', 'lead')
+        with_defaults(data, title=name.title())
+        write('/' + name + '/', data['seo_title'], data['seo_description'], template, data)
+    required(tours, 'heading', 'lead', 'seo_title', 'seo_description')
+    with_defaults(tours, title='Tours')
+    write('/tours/', tours['seo_title'], tours['seo_description'], 'tours.html', tours)
+    write('/reviews/', reviews['seo_title'], reviews['seo_description'], 'reviews.html', reviews,
+          noindex=not reviews['items'])
+    for vehicle in fleet['items']:
+        write('/fleet/' + vehicle['slug'] + '/', vehicle['name'] + ' | ' + settings['business_name'],
+              (vehicle['description'] or vehicle['type']) + ' ' + vehicle['name']
+              + ' for private transfers with ' + settings['business_name'] + '.', 'vehicle.html', vehicle)
+    for route in routes:
+        path = '/routes/' + route['slug'] + '/'
+        quote = '/?' + urlencode({'pickup': route['pickup'], 'destination': route['destination']}) + '#quote'
+        service = {'@context': 'https://schema.org', '@type': 'Service',
+                   'name': route['title'] + ' private taxi transfer',
+                   'provider': {'@type': 'Organization', 'name': settings['business_name'], 'url': domain},
+                   'areaServed': {'@type': 'Country', 'name': 'Saudi Arabia'}, 'url': domain + path}
+        write(path, route['seo_title'], route['seo_description'], 'route.html', route, quote, schema=service)
+    write('/blog/', blog['seo_title'], blog['seo_description'], 'blog.html', blog, noindex=not posts)
+    for post in posts:
+        path = '/blog/' + post['slug'] + '/'
+        post['related'] = [r for r in routes if r['slug'] in (post['related_routes'] or [])]
+        article = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': post['title'],
+                   'datePublished': post['date'], 'dateModified': post['updated'] or post['date'],
+                   'author': {'@type': 'Person' if post['author'] else 'Organization',
+                              'name': post['author'] or settings['business_name']},
+                   'url': domain + path}
+        if post['image']:
+            article['image'] = domain + post['image']
+        lastmod[path] = post['updated'] or post['date']
+        write(path, post['seo_title'], post['seo_description'], 'post.html', post, schema=article)
+    for data in pages:
+        if data['slug'] in RESERVED_SLUGS:
+            raise ValueError('Reserved page slug: ' + data['slug'])
+        write('/' + data['slug'] + '/', data['seo_title'], data['seo_description'], 'page.html', data)
+    write('/404/', 'Page not found | ' + settings['business_name'],
+          'Find your way back to ' + settings['business_name'] + '.', '404.html', noindex=True,
+          filename='404.html')
+    paths.remove('/404/')
+
+    (STAGING / 'config.js').write_text(
+        'window.MASAR_CONFIG = Object.freeze('
+        + json.dumps({'whatsappNumber': phone, 'businessName': settings['business_name']}) + ');\n',
+        encoding='utf-8')
+    (STAGING / 'robots.txt').write_text(
+        'User-agent: *\nAllow: /\nSitemap: ' + domain + '/sitemap.xml\n', encoding='utf-8')
+    urls = ''.join(
+        '<url><loc>' + escape(domain + p) + '</loc>'
+        + ('<lastmod>' + lastmod[p] + '</lastmod>' if p in lastmod else '') + '</url>'
+        for p in paths if p not in hidden)
+    (STAGING / 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + urls + '</urlset>\n', encoding='utf-8')
+
+    redirects = ['https://www.' + urlsplit(domain).netloc + '/* ' + domain + '/:splat 301']
+    sources = set()
+    for r in settings['redirects']:
+        source, target = r['from'], r['to']
+        if (not re.fullmatch(r'/(?:[a-z0-9-]+/)+', source) or source in paths or source in sources
+                or target not in paths):
+            raise ValueError('Redirect needs a unique retired path and an existing live destination')
+        sources.add(source)
+        redirects.append(source + ' ' + target + ' 301')
+    for old_path in load('protected-urls.json'):
+        if old_path not in paths and old_path not in sources:
+            raise ValueError('Existing published URL removed without a redirect: ' + old_path)
+    (STAGING / '_redirects').write_text('\n'.join(redirects) + '\n', encoding='utf-8')
+
+    count = check_output(STAGING, domain)
+    if OUTPUT.exists():
+        shutil.rmtree(OUTPUT)
+    STAGING.rename(OUTPUT)
+    print(f'PASS: built {len(paths)} pages plus 404; checked {count} HTML files, local links, images, '
+          'metadata and structured data.')
+
+
+if __name__ == '__main__':
+    try:
+        build()
+    except (ValueError, KeyError, TypeError) as error:
+        print('Build stopped:', error, file=sys.stderr)
+        sys.exit(1)

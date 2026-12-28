@@ -1,0 +1,23 @@
+{%- from 'icons.html' import icon -%}
+<section class="quote-card" id="quote" aria-labelledby="quote-heading">
+<h2 id="quote-heading">{{ home.quote_heading | multiline }}</h2>
+<form id="quote-form"><fieldset class="form-fields" disabled><div class="form-grid">
+  <div class="field"><label for="pickup">Pickup</label><select id="pickup" name="pickup" required>
+    {%- for place in locations %}<option value="{{ place }}"{% if place == 'Jeddah Airport' %} selected{% endif %}>{{ place }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="destination">Destination</label><select id="destination" name="destination" required>
+    {%- for place in locations %}<option value="{{ place }}"{% if place == 'Makkah hotel' %} selected{% endif %}>{{ place }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+  <div class="field"><label for="time">Time (Saudi Arabia)</label><input id="time" name="time" type="time" required></div>
+  <div class="field"><label for="passengers">Passengers</label><select id="passengers" name="passengers" required>
+    <option value="" disabled selected>Select</option>{% for n in range(1, 20) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}<option value="20 or more">20+</option></select></div>
+  <div class="field"><label for="bags">Large bags</label><select id="bags" name="bags" required>
+    <option value="" disabled selected>Select</option>{% for n in range(0, 10) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}<option value="10 or more">10+</option></select></div>
+  <div class="field"><label for="vehicle">Vehicle</label><select id="vehicle" name="vehicle">
+    <option value="Any suitable vehicle">Any suitable</option>{% for v in fleet['items'] %}<option value="{{ v.name }}">{{ v.name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="flight">Flight number <small>(optional)</small></label><input id="flight" name="flight" maxlength="20" autocomplete="off" placeholder="e.g. SV102"></div>
+  <button class="button wa form-submit" type="submit">{{ icon('whatsapp') }}{{ texts.form_button }}</button>
+</div></fieldset>
+<p class="form-note">{{ texts.form_note }} <a href="/privacy/">Privacy</a></p>
+<div class="form-feedback" id="form-feedback" role="status" tabindex="-1" hidden></div>
+</form>
+</section>

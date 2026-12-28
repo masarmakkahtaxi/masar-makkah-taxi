@@ -1,0 +1,13 @@
+{
+  "title": "Tours",
+  "heading": "Ziyarat and day tours",
+  "lead": "Private vehicle and driver for the places you want to visit. Tell us your plan and we will quote it.",
+  "seo_title": "Makkah and Madinah Ziyarat Tours | Masar Makkah Taxi",
+  "seo_description": "Private Ziyarat and day tour transport for Makkah, Madinah, Jeddah and Taif. Request a quote on WhatsApp.",
+  "items": [
+    { "title": "Makkah Ziyarat", "image": "/assets/photos/makkah.webp", "image_alt": "Pilgrims around the Kaaba in Makkah", "text": "Visit places of interest around Makkah at your own pace." },
+    { "title": "Madinah Ziyarat", "image": "/assets/photos/madinah-dome.webp", "image_alt": "The Green Dome of Al-Masjid an-Nabawi in Madinah", "text": "Plan your visits around Madinah with a private driver." },
+    { "title": "Jeddah city tour", "image": "/assets/photos/jeddah.webp", "image_alt": "White mosque on the Jeddah seafront", "text": "See the Corniche and the old town on a private trip." },
+    { "title": "Taif day trip", "image": "/assets/photos/taif.webp", "image_alt": "Rocky mountains under a cloudy sky", "text": "A day in the mountains, with return to your hotel." }
+  ]
+}
