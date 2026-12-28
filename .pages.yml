@@ -685,8 +685,11 @@ content:
     - published
     - date
     - category
-    sort: date
-    order: desc
+    sort:
+    - date
+    default:
+      sort: date
+      order: desc
   fields:
   - name: slug
     label: URL slug
