@@ -1,0 +1,780 @@
+media:
+  input: public/assets
+  output: /assets
+  extensions:
+  - webp
+  - jpg
+  - jpeg
+  - png
+  - svg
+  rename: safe
+content:
+- name: settings
+  label: Site settings & WhatsApp
+  type: file
+  path: content/settings.json
+  format: json
+  fields:
+  - name: business_name
+    label: Business name
+    type: string
+    required: true
+  - name: brand_line_1
+    label: Brand line 1
+    type: string
+    required: true
+  - name: brand_line_2
+    label: Brand line 2
+    type: string
+    required: true
+  - name: domain
+    label: Website domain
+    type: string
+    required: true
+    readonly: true
+  - name: whatsapp_number
+    label: Saudi WhatsApp number
+    type: string
+    required: false
+    pattern:
+      regex: ^(?:9665[0-9]{8})?$
+      message: Leave blank, or enter 9665 followed by 8 digits. No plus sign or spaces.
+    description: Leave empty until your Saudi SIM is ready. Changing this updates
+      all WhatsApp buttons.
+  - name: logo
+    label: Logo
+    type: image
+    required: true
+  - name: social_image
+    label: Social sharing image
+    type: image
+    required: true
+  - name: topbar_locations
+    label: Topbar locations
+    type: string
+    required: true
+  - name: topbar_message
+    label: Topbar message
+    type: string
+    required: true
+  - name: footer_description
+    label: Footer description
+    type: text
+    required: true
+  - name: footer_note
+    label: Footer note
+    type: string
+    required: true
+  - name: cta_title
+    label: Quote banner heading
+    type: string
+    required: true
+  - name: cta_text
+    label: Quote banner text
+    type: text
+    required: true
+  - name: cta_button
+    label: Quote banner button label
+    type: string
+    required: true
+  - name: phone_number
+    label: Phone number for calls
+    type: string
+    required: false
+    description: Shown at the top of every page. Leave empty to hide it.
+  - name: email
+    label: Email address
+    type: string
+    required: false
+  - name: address
+    label: Business address
+    type: string
+    required: false
+  - name: facebook_url
+    label: Facebook link
+    type: string
+    required: false
+  - name: instagram_url
+    label: Instagram link
+    type: string
+    required: false
+  - name: tiktok_url
+    label: TikTok link
+    type: string
+    required: false
+  - name: google_reviews_url
+    label: Google reviews link
+    type: string
+    required: false
+    description: Link to your Google Business Profile.
+  - name: show_translate
+    label: Show the language menu
+    type: boolean
+    default: true
+  - name: extra_navigation
+    label: Extra menu links
+    type: object
+    required: false
+    fields:
+    - name: label
+      label: Menu label
+      type: string
+      required: true
+    - name: url
+      label: Page address
+      type: string
+      required: true
+      description: 'Example: /travel-tips/. Add the published page before linking
+        to it.'
+    list: true
+  - name: redirects
+    label: Moved-page redirects
+    type: object
+    required: false
+    fields:
+    - name: from
+      label: Old page path
+      type: string
+      required: true
+      description: 'Example: /old-name/'
+    - name: to
+      label: New live page path
+      type: string
+      required: true
+      description: 'Example: /new-name/'
+    list: true
+- name: home
+  label: Homepage
+  type: file
+  path: content/home.json
+  format: json
+  fields:
+  - &id001
+    name: seo_title
+    label: SEO title
+    type: string
+    required: true
+  - &id002
+    name: seo_description
+    label: SEO description
+    type: text
+    required: true
+  - { name: popular, label: Popular request buttons, type: string, list: true }
+  - { name: tours_heading, label: Tours heading, type: string }
+  - { name: tours_intro, label: Tours introduction, type: text }
+  - { name: services_heading, label: Services heading, type: string }
+  - { name: services_intro, label: Services introduction, type: text }
+  - { name: fares_heading, label: Fares heading, type: string }
+  - { name: fares_intro, label: Fares introduction, type: text }
+  - { name: fleet_heading, label: Vehicles heading, type: string }
+  - { name: fleet_intro, label: Vehicles introduction, type: text }
+  - { name: gallery_heading, label: Photos heading, type: string }
+  - { name: reviews_heading, label: Reviews heading, type: string }
+  - { name: video_heading, label: Video heading, type: string }
+  - { name: video_url, label: YouTube video link, type: string, description: Leave empty to hide the video. }
+  - name: eyebrow
+    label: Small text above headline
+    type: string
+    required: true
+  - name: heading
+    label: Main headline
+    type: text
+    required: true
+  - name: intro
+    label: Introduction
+    type: text
+    required: true
+  - name: hero_image
+    label: Hero photo
+    type: image
+    required: true
+  - name: hero_image_alt
+    label: Hero photo description
+    type: string
+    required: true
+  - name: image_note
+    label: Hero photo caption
+    type: string
+    required: false
+    description: Leave empty to show no caption.
+  - name: benefits
+    label: Three short benefits
+    type: text
+    required: true
+    list:
+      min: 3
+      max: 3
+  - name: quote_heading
+    label: Quote heading
+    type: string
+    required: true
+  - name: routes_heading
+    label: Routes heading
+    type: string
+    required: true
+  - name: routes_intro
+    label: Routes intro
+    type: text
+    required: true
+  - name: comfort_image
+    label: Interior photo
+    type: image
+    required: true
+  - name: comfort_image_alt
+    label: Interior photo description
+    type: string
+    required: true
+  - name: comfort_caption
+    label: Comfort caption
+    type: string
+    required: false
+    description: Leave empty to show no caption.
+  - name: comfort_heading
+    label: Comfort heading
+    type: text
+    required: true
+  - name: comfort_checks
+    label: Comfort checklist
+    type: string
+    required: true
+    list: true
+  - name: steps_heading
+    label: Steps heading
+    type: string
+    required: true
+  - name: steps
+    label: Three booking steps
+    type: object
+    required: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: text
+      label: Text
+      type: text
+      required: true
+    list:
+      min: 3
+      max: 3
+  - name: faq_heading
+    label: Faq heading
+    type: string
+    required: true
+  - name: faq_intro
+    label: Faq intro
+    type: string
+    required: true
+- name: fares
+  label: Fares (prices)
+  type: file
+  path: content/fares.json
+  format: json
+  fields:
+  - { name: title, label: Short page name, type: string, required: true }
+  - { name: heading, label: Page heading, type: string, required: true }
+  - { name: lead, label: Page introduction, type: text, required: true }
+  - { name: seo_title, label: SEO title, type: string, required: true }
+  - { name: seo_description, label: SEO description, type: text, required: true }
+  - { name: show_on_home, label: Show fares on the homepage, type: boolean, default: true }
+  - { name: note, label: Note under the fares, type: text }
+  - name: rows
+    label: Routes and prices
+    type: object
+    list: true
+    description: Prices are in Saudi riyals. Leave a price empty to show "Ask".
+    fields:
+    - { name: route, label: Route, type: string, required: true }
+    - { name: price_camry, label: Camry price (SAR), type: number }
+    - { name: price_staria, label: Staria price (SAR), type: number }
+    - { name: price_yukon, label: GMC Yukon price (SAR), type: number }
+    - { name: price_hiace, label: Hiace price (SAR), type: number }
+    - { name: price_coaster, label: Coaster price (SAR), type: number }
+- name: fleet
+  label: Vehicles
+  type: file
+  path: content/fleet.json
+  format: json
+  fields:
+  - { name: title, label: Short page name, type: string, required: true }
+  - { name: heading, label: Page heading, type: string, required: true }
+  - { name: lead, label: Page introduction, type: text, required: true }
+  - { name: seo_title, label: SEO title, type: string, required: true }
+  - { name: seo_description, label: SEO description, type: text, required: true }
+  - name: items
+    label: Vehicles
+    type: object
+    list: true
+    fields:
+    - { name: name, label: Vehicle name, type: string, required: true }
+    - { name: type, label: Vehicle type, type: string, required: true }
+    - { name: published, label: Show on website, type: boolean, default: true }
+    - { name: slug, label: Page address, type: string, description: 'Optional, for example toyota-camry. Keep unchanged once published.' }
+    - { name: image, label: Your photo of this vehicle, type: image, description: Without a photo a drawing is shown. }
+    - name: art
+      label: Drawing to show without a photo
+      type: select
+      options: { values: [sedan, van, suv, minibus, coach] }
+    - { name: passengers, label: Passengers, type: string }
+    - { name: bags, label: Large bags, type: string }
+    - { name: description, label: Short description, type: text }
+    - name: fare_column
+      label: Price column in the fares table
+      type: select
+      options: { values: [camry, staria, yukon, hiace, coaster] }
+- name: services
+  label: Services
+  type: file
+  path: content/services.json
+  format: json
+  fields:
+  - { name: title, label: Short page name, type: string, required: true }
+  - { name: heading, label: Page heading, type: string, required: true }
+  - { name: lead, label: Page introduction, type: text, required: true }
+  - { name: seo_title, label: SEO title, type: string, required: true }
+  - { name: seo_description, label: SEO description, type: text, required: true }
+  - name: items
+    label: Services
+    type: object
+    list: true
+    fields:
+    - name: icon
+      label: Icon
+      type: select
+      options: { values: [plane, route, mosque, pin, train, group, car] }
+    - { name: title, label: Service name, type: string, required: true }
+    - { name: text, label: Description, type: text, required: true }
+- name: gallery
+  label: Photo gallery
+  type: file
+  path: content/gallery.json
+  format: json
+  fields:
+  - name: items
+    label: Photos
+    type: object
+    list: true
+    description: The homepage gallery appears once you add a photo. Use your own photos.
+    fields:
+    - { name: image, label: Photo, type: image, required: true }
+    - { name: caption, label: Caption, type: string }
+    - { name: alt, label: Photo description, type: string }
+- name: reviews
+  label: Customer reviews
+  type: file
+  path: content/reviews.json
+  format: json
+  fields:
+  - { name: heading, label: Reviews page heading, type: string }
+  - { name: lead, label: Reviews page introduction, type: text }
+  - name: items
+    label: Reviews
+    type: object
+    list: true
+    description: Add only genuine reviews from your own customers, with their permission.
+    fields:
+    - { name: name, label: Customer name, type: string, required: true }
+    - { name: text, label: What they wrote, type: text, required: true }
+    - { name: stars, label: Stars (1 to 5), type: number }
+    - { name: source, label: Where they wrote it, type: string }
+- name: tours
+  label: Tours
+  type: file
+  path: content/tours.json
+  format: json
+  fields:
+  - { name: title, label: Short page name, type: string, required: true }
+  - { name: heading, label: Page heading, type: string, required: true }
+  - { name: lead, label: Page introduction, type: text, required: true }
+  - { name: seo_title, label: SEO title, type: string, required: true }
+  - { name: seo_description, label: SEO description, type: text, required: true }
+  - name: items
+    label: Tours
+    type: object
+    list: true
+    fields:
+    - { name: title, label: Tour name, type: string, required: true }
+    - { name: text, label: Description, type: text, required: true }
+    - { name: image, label: Photo, type: image }
+    - { name: image_alt, label: Photo description, type: string }
+- name: texts
+  label: Buttons and small text
+  type: file
+  path: content/texts.json
+  format: json
+  fields:
+  - { name: quote_button, label: Quote button, type: string }
+  - { name: form_button, label: Booking form button, type: string }
+  - { name: form_note, label: Note under the booking form, type: text }
+  - { name: popular_label, label: Popular requests label, type: string }
+  - { name: service_link, label: Service card link, type: string }
+  - { name: vehicle_button, label: Vehicle booking button, type: string }
+  - { name: vehicle_link, label: Vehicle details link, type: string }
+  - { name: tour_button, label: Tour button, type: string }
+  - { name: fare_button, label: Fare button, type: string }
+  - { name: route_link, label: Route card link, type: string }
+  - { name: route_box_title, label: Route page box heading, type: string }
+  - { name: route_box_text, label: Route page box text, type: text }
+  - { name: route_box_button, label: Route page box button, type: string }
+  - { name: route_box_points, label: Route page box checklist, type: string, list: true }
+  - { name: extra_places, label: Extra places in the booking form, type: string, list: true }
+  - { name: vehicle_note, label: Note on vehicle pages, type: string }
+  - { name: vehicle_fares_heading, label: Fares heading on vehicle pages, type: string }
+  - { name: review_empty_heading, label: 'Reviews page heading when empty', type: string }
+  - { name: review_empty_text, label: 'Reviews page text when empty', type: string }
+  - { name: review_button, label: Feedback button, type: string }
+  - { name: booking_soon, label: 'Contact page text before WhatsApp is set', type: string }
+  - { name: contact_button, label: Contact page WhatsApp button, type: string }
+- name: faqs
+  label: Frequently asked questions
+  type: file
+  path: content/faqs.json
+  format: json
+  fields:
+  - name: items
+    label: Questions and answers
+    type: object
+    required: true
+    fields:
+    - name: question
+      label: Question
+      type: string
+      required: true
+    - name: answer
+      label: Answer
+      type: rich-text
+      required: true
+      options:
+        format: markdown
+      description: Use the formatting toolbar. The page title is already H1; use Heading
+        2 or Heading 3 inside content.
+    list: true
+- name: routes_overview
+  label: Routes overview
+  type: file
+  path: content/routes.json
+  format: json
+  fields:
+  - *id001
+  - *id002
+  - name: heading
+    label: Heading
+    type: string
+    required: true
+  - name: lead
+    label: Introduction
+    type: text
+    required: true
+  - name: body
+    label: Page content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Use the formatting toolbar. The page title is already H1; use Heading
+      2 or Heading 3 inside content.
+- name: routes
+  label: Transfer routes
+  type: collection
+  path: content/routes
+  format: json
+  filename:
+    template: '{fields.slug}.json'
+    field: false
+  subfolders: false
+  operations:
+    rename: false
+    delete: false
+  view:
+    primary: title
+    fields:
+    - title
+    - published
+    - slug
+  fields:
+  - &id003
+    name: slug
+    label: URL slug
+    type: string
+    required: true
+    pattern:
+      regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      message: Use lowercase words separated by hyphens.
+    description: Keep this unchanged after publishing. Changing it changes the page
+      address. To move a page, add an old-to-new redirect under Site settings.
+  - &id004
+    name: published
+    label: Publish this page
+    type: boolean
+    required: true
+    description: Turn on when ready to publish. Turning off an existing page removes
+      it from the website.
+  - name: order
+    label: Display order
+    type: number
+    required: true
+  - name: title
+    label: Route name
+    type: string
+    required: true
+  - name: heading
+    label: Page heading
+    type: string
+    required: true
+  - name: short
+    label: Route card summary
+    type: text
+    required: true
+  - name: lead
+    label: Page introduction
+    type: text
+    required: true
+  - name: image
+    label: Route photo
+    type: image
+    required: true
+  - name: image_alt
+    label: Photo description
+    type: string
+    required: true
+  - name: pickup
+    label: Pickup location
+    type: string
+    required: true
+    description: Use the same spelling as other routes where applicable.
+  - name: destination
+    label: Destination location
+    type: string
+    required: true
+  - *id001
+  - *id002
+  - name: body
+    label: Page content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Use the formatting toolbar. The page title is already H1; use Heading
+      2 or Heading 3 inside content.
+- name: pages
+  label: Pages & articles
+  type: collection
+  path: content/pages
+  format: json
+  filename:
+    template: '{fields.slug}.json'
+    field: false
+  subfolders: false
+  operations:
+    rename: false
+    delete: false
+  view:
+    primary: title
+    fields:
+    - title
+    - published
+    - slug
+  fields:
+  - *id003
+  - *id004
+  - name: title
+    label: Short page name
+    type: string
+    required: true
+  - name: heading
+    label: Page heading
+    type: string
+    required: true
+  - name: lead
+    label: Page introduction
+    type: text
+    required: true
+  - *id001
+  - *id002
+  - name: body
+    label: Page content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Use the formatting toolbar. The page title is already H1; use Heading
+      2 or Heading 3 inside content.
+  - name: show_cta
+    label: Show WhatsApp quote banner
+    type: boolean
+    required: true
+- name: contact
+  label: Contact page
+  type: file
+  path: content/contact.json
+  format: json
+  fields:
+  - *id001
+  - *id002
+  - name: heading
+    label: Heading
+    type: string
+    required: true
+  - name: lead
+    label: Introduction
+    type: text
+    required: true
+  - name: card_title
+    label: Contact box heading
+    type: string
+    required: true
+  - name: card_text
+    label: Contact box text
+    type: text
+    required: true
+  - name: body
+    label: Page content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Use the formatting toolbar. The page title is already H1; use Heading
+      2 or Heading 3 inside content.
+- name: blog_settings
+  label: Travel guides overview
+  type: file
+  path: content/blog-settings.json
+  format: json
+  fields:
+  - name: heading
+    label: Page heading
+    type: string
+    required: true
+  - name: intro
+    label: Introduction
+    type: text
+    required: true
+  - name: seo_title
+    label: SEO title
+    type: string
+    required: true
+  - name: seo_description
+    label: SEO description
+    type: text
+    required: true
+  - name: empty_heading
+    label: Heading before first guide
+    type: string
+    required: true
+  - name: empty_text
+    label: Text before first guide
+    type: text
+    required: true
+- name: blog
+  label: Blog / Travel guides
+  type: collection
+  path: content/blog
+  format: json
+  filename:
+    template: '{fields.slug}.json'
+    field: false
+  subfolders: false
+  operations:
+    rename: false
+    delete: false
+  view:
+    primary: title
+    fields:
+    - title
+    - published
+    - date
+    - category
+    sort: date
+    order: desc
+  fields:
+  - name: slug
+    label: URL slug
+    type: string
+    required: true
+    description: 'Example: jeddah-airport-pickup-guide. Keep unchanged after publishing.'
+    pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+  - name: published
+    label: Publish this guide
+    type: boolean
+    required: true
+    default: false
+    description: Leave off while writing. Publishing happens on the next successful
+      Cloudflare build.
+  - name: title
+    label: Article title
+    type: string
+    required: true
+  - name: excerpt
+    label: Short introduction
+    type: text
+    required: true
+  - name: category
+    label: Topic
+    type: string
+    required: false
+    description: 'Examples: Airport transfers, Journey planning, Family travel'
+  - name: date
+    label: Publication date
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+    description: Use the actual publication date. Future scheduling is not enabled.
+  - name: updated
+    label: Last updated
+    type: date
+    required: false
+    default: ''
+    options:
+      format: yyyy-MM-dd
+    description: Leave empty until you make a meaningful update.
+  - name: author
+    label: Author name
+    type: string
+    required: false
+    description: Optional real author name. Leave blank to use Masar Makkah Taxi as
+      the publisher/byline.
+  - name: image
+    label: Cover image
+    type: image
+    required: false
+  - name: image_alt
+    label: Image description
+    type: string
+    required: false
+    description: Required if you select a cover image.
+  - name: image_caption
+    label: Image caption
+    type: string
+    required: false
+    description: Label illustrations as illustrations. Use only photos you have permission
+      to publish.
+  - name: seo_title
+    label: SEO title
+    type: string
+    required: true
+  - name: seo_description
+    label: SEO description
+    type: text
+    required: true
+  - name: body
+    label: Article content
+    type: rich-text
+    required: true
+    options:
+      format: markdown
+    description: Write for travellers. Use Heading 2 and Heading 3; an on-page contents
+      list is generated automatically. Link to relevant routes and cite official sources
+      for changing travel rules.
+  - name: related_routes
+    label: Related transfer routes
+    type: reference
+    required: false
+    options:
+      collection: routes
+      multiple: true
+      max: 4
+      value: '{fields.slug}'
+      label: '{primary}'
+      search: title,slug
