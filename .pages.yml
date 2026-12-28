@@ -279,6 +279,20 @@ content:
   - { name: seo_description, label: SEO description, type: text, required: true }
   - { name: show_on_home, label: Show fares on the homepage, type: boolean, default: true }
   - { name: note, label: Note under the fares, type: text }
+  - name: body
+    label: Extra page text
+    type: rich-text
+    options:
+      format: markdown
+    description: Shown below the cards on this page. Use Heading 2 or Heading 3.
+  - &faqs
+    name: faqs
+    label: Common questions on this page
+    type: object
+    list: true
+    fields:
+    - { name: question, label: Question, type: string, required: true }
+    - { name: answer, label: Answer, type: text, required: true }
   - name: rows
     label: Routes and prices
     type: object
@@ -302,6 +316,13 @@ content:
   - { name: lead, label: Page introduction, type: text, required: true }
   - { name: seo_title, label: SEO title, type: string, required: true }
   - { name: seo_description, label: SEO description, type: text, required: true }
+  - name: body
+    label: Extra page text
+    type: rich-text
+    options:
+      format: markdown
+    description: Shown below the cards on this page. Use Heading 2 or Heading 3.
+  - *faqs
   - name: items
     label: Vehicles
     type: object
@@ -323,6 +344,12 @@ content:
       label: Price column in the fares table
       type: select
       options: { values: [camry, staria, yukon, hiace, coaster] }
+    - name: body
+      label: Text on this vehicle's page
+      type: rich-text
+      options:
+        format: markdown
+    - *faqs
 - name: services
   label: Services
   type: file
@@ -334,6 +361,13 @@ content:
   - { name: lead, label: Page introduction, type: text, required: true }
   - { name: seo_title, label: SEO title, type: string, required: true }
   - { name: seo_description, label: SEO description, type: text, required: true }
+  - name: body
+    label: Extra page text
+    type: rich-text
+    options:
+      format: markdown
+    description: Shown below the cards on this page. Use Heading 2 or Heading 3.
+  - *faqs
   - name: items
     label: Services
     type: object
@@ -345,6 +379,20 @@ content:
       options: { values: [plane, route, mosque, pin, train, group, car] }
     - { name: title, label: Service name, type: string, required: true }
     - { name: text, label: Description, type: text, required: true }
+    - { name: slug, label: Page address, type: string, description: 'For example airport-transfers. Keep unchanged once published.' }
+    - { name: heading, label: Page heading, type: string }
+    - { name: seo_title, label: SEO title, type: string }
+    - { name: seo_description, label: SEO description, type: text }
+    - { name: image, label: Photo, type: image }
+    - { name: image_alt, label: Photo description, type: string }
+    - name: body
+      label: Text on this service's page
+      type: rich-text
+      options:
+        format: markdown
+      description: A service only gets its own page when this has text.
+    - *faqs
+    - { name: page_link, label: Or link to an existing page, type: string, description: 'Used when there is no text above, for example /routes/haramain-station-transfers/' }
 - name: gallery
   label: Photo gallery
   type: file
@@ -389,6 +437,13 @@ content:
   - { name: lead, label: Page introduction, type: text, required: true }
   - { name: seo_title, label: SEO title, type: string, required: true }
   - { name: seo_description, label: SEO description, type: text, required: true }
+  - name: body
+    label: Extra page text
+    type: rich-text
+    options:
+      format: markdown
+    description: Shown below the cards on this page. Use Heading 2 or Heading 3.
+  - *faqs
   - name: items
     label: Tours
     type: object
@@ -398,6 +453,16 @@ content:
     - { name: text, label: Description, type: text, required: true }
     - { name: image, label: Photo, type: image }
     - { name: image_alt, label: Photo description, type: string }
+    - { name: slug, label: Page address, type: string, description: 'For example makkah-ziyarat. Keep unchanged once published.' }
+    - { name: seo_title, label: SEO title, type: string }
+    - { name: seo_description, label: SEO description, type: text }
+    - name: body
+      label: Text on this tour's page
+      type: rich-text
+      options:
+        format: markdown
+      description: A tour only gets its own page when this has text.
+    - *faqs
 - name: texts
   label: Buttons and small text
   type: file
@@ -409,6 +474,7 @@ content:
   - { name: form_note, label: Note under the booking form, type: text }
   - { name: popular_label, label: Popular requests label, type: string }
   - { name: service_link, label: Service card link, type: string }
+  - { name: service_more, label: Service card button, type: string }
   - { name: vehicle_button, label: Vehicle booking button, type: string }
   - { name: vehicle_link, label: Vehicle details link, type: string }
   - { name: tour_button, label: Tour button, type: string }
@@ -426,6 +492,10 @@ content:
   - { name: review_button, label: Feedback button, type: string }
   - { name: booking_soon, label: 'Contact page text before WhatsApp is set', type: string }
   - { name: contact_button, label: Contact page WhatsApp button, type: string }
+  - { name: faq_title, label: Heading above page questions, type: string }
+  - { name: other_routes, label: Other routes heading, type: string }
+  - { name: tour_link, label: Tour page link, type: string }
+  - { name: all_routes, label: All routes button, type: string }
 - name: faqs
   label: Frequently asked questions
   type: file
@@ -547,6 +617,14 @@ content:
     label: Destination location
     type: string
     required: true
+  - name: facts
+    label: Quick facts
+    type: object
+    list: true
+    fields:
+    - { name: label, label: Name, type: string, required: true }
+    - { name: value, label: Value, type: string, required: true }
+  - *faqs
   - *id001
   - *id002
   - name: body
