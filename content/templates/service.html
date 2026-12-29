@@ -1,0 +1,8 @@
+<section class="subhero"><div class="wrap"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / {{ data.title }}</p><p class="eyebrow">{{ settings.business_name }}</p><h1>{{ data.heading or data.title }}</h1><p class="lead">{{ data.text }}</p><a class="button" href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, I would like to ask about: {{ data.title }}.">{{ texts.service_link }}</a></div></section>
+<section class="section wrap article-grid"><article class="prose">
+{%- if data.image %}<img class="route-detail-image" src="{{ data.image }}" alt="{{ data.image_alt or data.title }}" width="1200" height="800">{% endif %}
+{{ data.body | markdown }}</article>
+<aside class="side-card"><h2>{{ texts.route_box_title }}</h2><p>{{ texts.route_box_text }}</p><a class="button" href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, I would like to ask about: {{ data.title }}.">{{ texts.service_link }}</a>
+<ul class="side-links">{% for other in services['items'] if other.url and other.anchor != data.anchor %}<li><a href="{{ other.url }}">{{ other.title }}</a></li>{% endfor %}</ul></aside></section>
+{% include 'page-faqs.html' %}
+{% include 'cta.html' %}

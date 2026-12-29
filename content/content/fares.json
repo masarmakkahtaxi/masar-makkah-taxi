@@ -1,0 +1,53 @@
+{
+  "title": "Fares",
+  "heading": "Routes and fares",
+  "lead": "Find your route, then confirm the fare for your date on WhatsApp.",
+  "seo_title": "Umrah Taxi Fares: Jeddah, Makkah and Madinah | Masar Makkah Taxi",
+  "seo_description": "Ask for Umrah taxi fares between Jeddah Airport, Makkah, Madinah and Taif by route and vehicle.",
+  "show_on_home": true,
+  "note": "Fares are per vehicle, per trip. Your written quote confirms the total before you book.",
+  "rows": [
+    {
+      "route": "Jeddah Airport to Makkah hotel"
+    },
+    {
+      "route": "Makkah hotel to Jeddah Airport"
+    },
+    {
+      "route": "Jeddah Airport to Madinah hotel"
+    },
+    {
+      "route": "Makkah to Madinah"
+    },
+    {
+      "route": "Madinah Airport to Madinah hotel"
+    },
+    {
+      "route": "Makkah Ziyarat"
+    },
+    {
+      "route": "Madinah Ziyarat"
+    },
+    {
+      "route": "Makkah to Taif and return"
+    },
+    {
+      "route": "Hotel to Haramain train station"
+    }
+  ],
+  "body": "## What changes the fare\n\n* **Distance and route**, including any detour\n* **Vehicle size**\n* **Date and season**: Ramadan and Hajj are the busiest times\n* **Stops and waiting time**, such as a miqat stop or a day trip\n* **Pickup time**\n\n## Before you confirm\n\nCheck that your written quote states the total price, the vehicle, the pickup point and time, and the agreed stops. Ask what is included for tolls, parking and waiting.\n\n## Comparing with the train or bus\n\nA private car is priced per vehicle, while train and bus tickets are per person. For a family with luggage, compare the total for the whole group, including the rides to and from stations. Read [taxi, train or bus](/blog/jeddah-airport-to-makkah-taxi-train-or-bus/).",
+  "faqs": [
+    {
+      "question": "Is the fare per person or per car?",
+      "answer": "Per vehicle, per trip."
+    },
+    {
+      "question": "Are fares different in Ramadan and Hajj?",
+      "answer": "They can be, because demand and traffic are much higher. Ask early with your exact date."
+    },
+    {
+      "question": "How do I get an exact price?",
+      "answer": "Send your route, date, time, passengers and bags on WhatsApp."
+    }
+  ]
+}

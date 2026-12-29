@@ -1,0 +1,40 @@
+{
+  "slug": "jeddah-airport-to-madinah",
+  "title": "Jeddah Airport to Madinah",
+  "heading": "Jeddah Airport to Madinah Taxi",
+  "seo_title": "Jeddah Airport to Madinah Taxi | Direct Private Transfer",
+  "seo_description": "Visiting Madinah first? Book a private taxi from Jeddah Airport to your Madinah hotel, about 400–450 km. Agree the fare and stops in advance.",
+  "short": "Visit Madinah before Umrah.",
+  "lead": "For pilgrims who go to Madinah first: a direct private transfer from Jeddah Airport to your hotel.",
+  "image": "/assets/photos/madinah-dome.webp",
+  "image_alt": "The Green Dome of Al-Masjid an-Nabawi in Madinah",
+  "pickup": "Jeddah Airport",
+  "destination": "Madinah hotel",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "About 400–450 km"
+    },
+    {
+      "label": "Usual drive",
+      "value": "4 to 5 hours, plus breaks"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## Madinah first, then Makkah\n\nSome travellers land in Jeddah and go straight to Madinah, then continue to Makkah later in their trip. In that order you can enter ihram at Dhul Hulayfah on your way out of Madinah. See [Madinah to Makkah](/routes/madinah-to-makkah/) for that leg.\n\n## After a long flight\n\nThis is several hours on the road after your flight and airport queues. Choose a vehicle with room to sit comfortably, carry water, and tell us how many breaks you would like.\n\n## Other ways to go\n\nYou can fly on to Madinah or take the Haramain train. Both can be quicker but involve another check-in or station, and moving your bags again. A private car goes directly.\n\n## What to send us\n\nFlight number, arrival date and time, Madinah hotel, passengers and large bags.\n\n[See fares](/fares/) · [Vehicles](/fleet/)",
+  "faqs": [
+    {
+      "question": "How long is the drive from Jeddah Airport to Madinah?",
+      "answer": "Usually about 4 to 5 hours for roughly 400 to 450 km, plus breaks."
+    },
+    {
+      "question": "Do I need ihram for this journey?",
+      "answer": "Travelling to Madinah does not itself require ihram. If you have already intended Umrah or are unsure, ask your group leader or a scholar before you fly."
+    }
+  ],
+  "order": 5,
+  "published": true
+}

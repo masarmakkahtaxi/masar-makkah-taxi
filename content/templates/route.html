@@ -1,0 +1,8 @@
+{% include 'subhero.html' %}
+<section class="section wrap article-grid"><article class="prose">
+{%- if data.facts %}<dl class="facts">{% for fact in data.facts %}<div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>{% endfor %}</dl>{% endif %}
+<img class="route-detail-image" src="{{ data.image }}" alt="{{ data.image_alt }}" width="1536" height="1024">{{ data.body | markdown }}</article>
+<aside class="side-card"><h2>{{ texts.route_box_title }}</h2><p>{{ texts.route_box_text }}</p><a class="button" href="{{ quote }}">{{ texts.route_box_button }}</a><ul class="checklist">{% for point in texts.route_box_points %}<li>{{ point }}</li>{% endfor %}</ul>
+<h3>{{ texts.other_routes }}</h3><ul class="side-links">{% for other in routes if other.slug != data.slug %}<li><a href="/routes/{{ other.slug }}/">{{ other.title }}</a></li>{% endfor %}</ul></aside></section>
+{% include 'page-faqs.html' %}
+{% include 'cta.html' %}

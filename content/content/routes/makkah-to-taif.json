@@ -1,0 +1,44 @@
+{
+  "slug": "makkah-to-taif",
+  "title": "Makkah to Taif",
+  "heading": "Makkah to Taif Taxi",
+  "seo_title": "Makkah to Taif Taxi | One Way or Day Trip",
+  "seo_description": "Private taxi from Makkah to Taif by the Al Hada mountain road, about 90 km. One way or with return to your hotel. Request a fare on WhatsApp.",
+  "short": "One way or a day trip.",
+  "lead": "Drive up into the mountains for a day in Taif, or travel one way to your hotel or family there.",
+  "image": "/assets/photos/taif.webp",
+  "image_alt": "Rocky mountains under a cloudy sky",
+  "pickup": "Makkah hotel",
+  "destination": "Taif",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "About 90 km by Al Hada"
+    },
+    {
+      "label": "Usual drive",
+      "value": "1.5 to 2 hours each way"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## The road to Taif\n\nThe usual scenic way climbs the Al Hada escarpment with many bends. Tell us if anyone suffers from motion sickness. Weather or road works can change the route and the journey time.\n\n## One way or return\n\nFor a day trip, say when you want to leave Makkah, how long you want in Taif and what you would like to see. Waiting time is part of the quote. See ideas on the [Taif day trip](/tours/taif-day-trip/) page.\n\n## Coming back for another Umrah\n\nIf you intend Umrah on your return, ihram is taken at the miqat on the way down, at Wadi Mahram or As-Sayl al-Kabir depending on the road. Tell us in advance and confirm the ruling for your case with a scholar.\n\n[See fares](/fares/) · [Vehicles](/fleet/)",
+  "faqs": [
+    {
+      "question": "How long is the drive from Makkah to Taif?",
+      "answer": "Usually 1.5 to 2 hours for about 90 km by the Al Hada road."
+    },
+    {
+      "question": "Will the driver wait while we visit?",
+      "answer": "Yes, if you book a return trip. The hours you need are agreed in the quote."
+    },
+    {
+      "question": "Is Taif cooler than Makkah?",
+      "answer": "Yes, Taif is in the mountains and is usually noticeably cooler. A light layer can be useful in winter."
+    }
+  ],
+  "order": 7,
+  "published": true
+}

@@ -1,0 +1,99 @@
+{%- from 'icons.html' import icon -%}
+<section class="hero">
+  <img class="hero-bg" src="{{ home.hero_image }}" alt="{{ home.hero_image_alt }}" width="1536" height="1024" fetchpriority="high">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ home.eyebrow | multiline }}</p>
+      <h1>{{ home.heading | multiline }}</h1>
+      <p class="intro">{{ home.intro | multiline }}</p>
+      <ul class="benefits">
+        <li>{{ icon('car') }}<span>{{ home.benefits[0] }}</span></li>
+        <li>{{ icon('route') }}<span>{{ home.benefits[1] }}</span></li>
+        <li>{{ icon('whatsapp') }}<span>{{ home.benefits[2] }}</span></li>
+      </ul>
+      {%- if home.image_note %}<p class="image-note">{{ home.image_note }}</p>{% endif %}
+    </div>
+    {% include 'quote-form.html' %}
+  </div>
+</section>
+
+{%- if home.popular %}
+<div class="popular"><div class="wrap"><strong>{{ texts.popular_label }}</strong>
+  {%- for name in home.popular %}<a href="/contact/" data-whatsapp data-message="Hello {{ settings.business_name }}, I would like to ask about: {{ name }}.">{{ name }}</a>{% endfor %}
+</div></div>
+{%- endif %}
+
+<section class="section wrap">
+  <div class="section-heading"><h2>{{ home.services_heading }}</h2>{% if home.services_intro %}<p>{{ home.services_intro }}</p>{% endif %}</div>
+  {% include 'service-cards.html' %}
+</section>
+
+{%- if tours['items'] %}
+<section class="section wrap" id="tours">
+  <div class="section-heading"><h2>{{ home.tours_heading }}</h2>{% if home.tours_intro %}<p>{{ home.tours_intro }}</p>{% endif %}</div>
+  {% include 'tour-cards.html' %}
+</section>
+{%- endif %}
+
+<section class="section tinted" id="routes"><div class="wrap">
+  <div class="section-heading"><h2>{{ home.routes_heading | multiline }}</h2><p>{{ home.routes_intro | multiline }}</p></div>
+  {% with limit=8 %}{% include 'route-cards.html' %}{% endwith %}
+<p class="centre"><a class="button outline" href="/routes/">{{ texts.all_routes }}</a></p>
+</div></section>
+
+{%- if fares.show_on_home and fare_rows %}
+<section class="section wrap" id="fares">
+  <div class="section-heading"><h2>{{ home.fares_heading }}</h2>{% if home.fares_intro %}<p>{{ home.fares_intro }}</p>{% endif %}</div>
+  {% include 'fare-table.html' %}
+</section>
+{%- endif %}
+
+<section class="section dark" id="fleet"><div class="wrap">
+  <div class="section-heading"><h2>{{ home.fleet_heading }}</h2>{% if home.fleet_intro %}<p>{{ home.fleet_intro }}</p>{% endif %}</div>
+  {% include 'fleet-cards.html' %}
+</div></section>
+
+<section class="comfort section wrap">
+  <figure class="comfort-photo"><img src="{{ home.comfort_image }}" alt="{{ home.comfort_image_alt }}" width="1536" height="1024" loading="lazy">{% if home.comfort_caption %}<figcaption>{{ home.comfort_caption | multiline }}</figcaption>{% endif %}</figure>
+  <div><h2>{{ home.comfort_heading | multiline }}</h2><ul class="checklist">{% for item in home.comfort_checks %}<li>{{ item }}</li>{% endfor %}</ul></div>
+</section>
+
+{%- if gallery['items'] %}
+<section class="section wrap" id="photos">
+  <div class="section-heading"><h2>{{ home.gallery_heading }}</h2></div>
+  <div class="gallery">
+  {%- for photo in gallery['items'] %}
+    <figure><img src="{{ photo.image }}" alt="{{ photo.alt or photo.caption or settings.business_name ~ ' photo' }}" loading="lazy" width="600" height="450">{% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}</figure>
+  {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if video_id %}
+<section class="section wrap video-section">
+  <div class="section-heading"><h2>{{ home.video_heading }}</h2></div>
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ video_id }}" title="{{ home.video_heading }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</section>
+{%- endif %}
+
+{%- if reviews['items'] %}
+<section class="section tinted" id="reviews"><div class="wrap">
+  <div class="section-heading"><h2>{{ home.reviews_heading }}</h2></div>
+  {% include 'review-cards.html' %}
+</div></section>
+{%- endif %}
+
+<section class="steps section wrap" id="how-it-works">
+  <div class="section-heading"><h2>{{ home.steps_heading | multiline }}</h2></div>
+  <ol class="steps-grid">
+  {%- for step in home.steps %}
+    <li class="step"><span class="step-number">{{ loop.index }}</span><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
+  {%- endfor %}
+  </ol>
+</section>
+
+<section class="faq-section" id="faqs"><div class="wrap faq-grid">
+  <div class="faq-intro"><h2>{{ home.faq_heading | multiline }}</h2><p>{{ home.faq_intro | multiline }}</p></div>
+  {% include 'faqs.html' %}
+</div></section>
+{% include 'cta.html' %}

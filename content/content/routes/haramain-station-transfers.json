@@ -1,0 +1,40 @@
+{
+  "slug": "haramain-station-transfers",
+  "title": "Haramain Station Transfers",
+  "heading": "Haramain Train Station Taxi Transfers",
+  "seo_title": "Haramain Train Station Taxi | Makkah and Madinah",
+  "seo_description": "Private taxi between your hotel and the Haramain high speed railway station in Makkah or Madinah, with room for your luggage.",
+  "short": "Between your hotel and the train.",
+  "lead": "Get from your hotel to the high speed train, or from the station to your hotel, with room for your bags.",
+  "image": "/assets/hero.webp",
+  "image_alt": "Private transfer vehicle on a street in Makkah",
+  "pickup": "Makkah hotel",
+  "destination": "Haramain train station",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "Makkah station is a few km from the Haram"
+    },
+    {
+      "label": "Usual drive",
+      "value": "10 to 30 minutes"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## The stations\n\nThe Haramain high speed railway serves Makkah, Jeddah (Al Sulaymaniyah and the airport), King Abdullah Economic City and Madinah. The Makkah and Madinah stations are outside the streets around the two mosques, so most travellers need a ride to or from their hotel.\n\n## Catching your train\n\nSend your train departure time. Plan to reach the station well ahead, as security checks take time and boarding closes before departure. Check current rules and times with the railway.\n\n## Arriving by train\n\nSend your arrival time, station and hotel. If your train changes, message us.\n\n## Booking tickets\n\nWe arrange the road journey only. Buy train tickets through the official railway, and book early for Ramadan and Hajj.\n\n[See fares](/fares/) · [Makkah to Madinah by car](/routes/makkah-to-madinah/)",
+  "faqs": [
+    {
+      "question": "How early should I leave my hotel for the train?",
+      "answer": "Allow the drive plus at least 45 minutes at the station, and more at busy times."
+    },
+    {
+      "question": "Do you sell train tickets?",
+      "answer": "No. We arrange the taxi to and from the station. Buy tickets from the official railway."
+    }
+  ],
+  "order": 9,
+  "published": true
+}

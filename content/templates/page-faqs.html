@@ -1,0 +1,6 @@
+{%- if data.faqs %}
+<section class="faq-section"><div class="wrap narrow">
+  <div class="section-heading"><h2>{{ texts.faq_title }}</h2></div>
+  <div class="faq-list">{% for item in data.faqs %}<details{% if loop.first %} open{% endif %}><summary>{{ item.question }}</summary><div class="faq-answer">{{ item.answer | markdown }}</div></details>{% endfor %}</div>
+</div></section>
+{%- endif %}

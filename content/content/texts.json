@@ -1,0 +1,33 @@
+{
+  "quote_button": "Get a quote",
+  "form_button": "Request a quote on WhatsApp",
+  "form_note": "We confirm availability and the total fare before your booking.",
+  "popular_label": "Popular requests",
+  "service_link": "Ask about this",
+  "vehicle_button": "Book this vehicle",
+  "vehicle_link": "View details",
+  "tour_button": "Ask about this tour",
+  "fare_button": "Get fare",
+  "route_link": "View route",
+  "route_box_title": "Your journey, clearly agreed.",
+  "route_box_text": "Share your route and travel date. We will check availability and send your quote on WhatsApp.",
+  "route_box_button": "Request this transfer",
+  "route_box_points": [
+    "Pickup location confirmed",
+    "Vehicle and capacity checked",
+    "Fare agreed before booking"
+  ],
+  "extra_places": [],
+  "vehicle_note": "Fare agreed before booking",
+  "vehicle_fares_heading": "Fares for this vehicle",
+  "review_empty_heading": "Have you travelled with us?",
+  "review_empty_text": "Send us your feedback on WhatsApp.",
+  "review_button": "Share feedback",
+  "booking_soon": "WhatsApp booking opens soon",
+  "contact_button": "Enquire on WhatsApp",
+  "faq_title": "Common questions",
+  "other_routes": "Other routes",
+  "tour_link": "What is included",
+  "all_routes": "See all routes",
+  "service_more": "Read more"
+}

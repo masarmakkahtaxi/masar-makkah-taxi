@@ -1,0 +1,40 @@
+{
+  "slug": "madinah-airport-transfers",
+  "title": "Madinah Airport Transfers",
+  "heading": "Madinah Airport Taxi Transfers",
+  "seo_title": "Madinah Airport Taxi (MED) | Hotel Transfers",
+  "seo_description": "Private taxi between Madinah Airport (MED) and your hotel near Masjid an-Nabawi. Share your flight details and agree the fare in advance.",
+  "short": "To and from your Madinah hotel.",
+  "lead": "Pickups and drop-offs between Prince Mohammad bin Abdulaziz International Airport and your Madinah hotel.",
+  "image": "/assets/airport.webp",
+  "image_alt": "Airport terminal in Saudi Arabia",
+  "pickup": "Madinah Airport",
+  "destination": "Madinah hotel",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "About 15–25 km"
+    },
+    {
+      "label": "Usual drive",
+      "value": "20 to 40 minutes"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## Arriving in Madinah\n\nSend your flight number, arrival date and hotel. We confirm the vehicle and total fare, and agree where to meet you at the airport. If your flight is delayed, message us with the new time.\n\n## Leaving from Madinah\n\nTell us your departure time and flight number. Allow for packing, check-out and crowds around the central area, particularly just after the congregational prayers.\n\n## Hotels near Masjid an-Nabawi\n\nAccess for vehicles in the central area can be restricted. Send the hotel name or a map location so that a practical pickup or drop-off point can be agreed.\n\n## Add a visit to your journey\n\nIf you have time before your flight, ask about a short [Madinah Ziyarat](/tours/madinah-ziyarat/) with your luggage in the vehicle.\n\n[See fares](/fares/) · [Vehicles](/fleet/)",
+  "faqs": [
+    {
+      "question": "How far is Madinah Airport from Masjid an-Nabawi?",
+      "answer": "Roughly 15 to 25 km, depending on where your hotel is. The drive usually takes 20 to 40 minutes, longer when access around your hotel is busy."
+    },
+    {
+      "question": "Can I book both arrival and departure?",
+      "answer": "Yes. Send both flight details together. Each journey is confirmed with its own time and fare."
+    }
+  ],
+  "order": 4,
+  "published": true
+}

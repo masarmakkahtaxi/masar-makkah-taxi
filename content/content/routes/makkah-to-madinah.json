@@ -1,0 +1,44 @@
+{
+  "slug": "makkah-to-madinah",
+  "title": "Makkah to Madinah",
+  "heading": "Makkah to Madinah Taxi",
+  "seo_title": "Makkah to Madinah Taxi | Hotel-to-Hotel Private Transfer",
+  "seo_description": "Private taxi from your Makkah hotel to your Madinah hotel, about 420–450 km. Agree the fare, pickup time and rest stops before you travel.",
+  "short": "Private hotel-to-hotel journeys.",
+  "lead": "Travel from your Makkah hotel to your Madinah hotel in a private vehicle, at the time that suits your prayers and your group.",
+  "image": "/assets/photos/madinah.webp",
+  "image_alt": "Al-Masjid an-Nabawi in Madinah at sunset",
+  "pickup": "Makkah hotel",
+  "destination": "Madinah hotel",
+  "facts": [
+    {
+      "label": "Distance",
+      "value": "About 420–450 km"
+    },
+    {
+      "label": "Usual drive",
+      "value": "4.5 to 5 hours, plus breaks"
+    },
+    {
+      "label": "Vehicles",
+      "value": "Sedan, family van, SUV, minibus or coach"
+    }
+  ],
+  "body": "## Hotel to hotel, without changing vehicles\n\nThe journey from Makkah to Madinah is long enough that comfort matters. A private transfer keeps your family together, carries your bags and stops when you have agreed it should.\n\n## Choosing your departure time\n\nPick a time after the prayer you want to attend at Masjid al-Haram and allow time to check out. Roads close to the Haram are often restricted, so we agree a pickup point the vehicle can actually reach. If you need to be in Madinah by a certain time, tell us when you enquire.\n\n## Breaks on the way\n\nThere are service areas along the highway. Say how often you would like to stop for prayer, food and toilets, especially with children or elderly passengers.\n\n## Car or train?\n\nThe Haramain high speed railway also links the two cities. It is quicker, while a private car goes from door to door and saves you moving luggage through two stations. You can also book only the [ride to or from the station](/routes/haramain-station-transfers/).\n\n## What to send us\n\n* Both hotel names or map locations\n* Date and preferred departure time\n* Passengers and large bags\n* Stops or accessibility needs\n\n[See fares](/fares/) · [Vehicles](/fleet/)",
+  "faqs": [
+    {
+      "question": "How long does it take from Makkah to Madinah by car?",
+      "answer": "Usually about 4.5 to 5 hours for roughly 420 to 450 km, plus any breaks. Traffic around both cities can add time."
+    },
+    {
+      "question": "Can we stop for prayer on the way?",
+      "answer": "Yes. Tell us before you travel so that stops are part of the plan."
+    },
+    {
+      "question": "Can we visit a place on the route?",
+      "answer": "Ask when you enquire. A detour adds distance and time, so it needs to be agreed with the fare."
+    }
+  ],
+  "order": 2,
+  "published": true
+}
