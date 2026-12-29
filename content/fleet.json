@@ -7,7 +7,7 @@
   "items": [
     {
       "name": "Toyota Camry",
-      "image": "/assets/photos/toyota-camry.webp",
+      "image": "/assets/photos/toyota-camry-makkah.webp",
       "type": "Sedan",
       "art": "sedan",
       "passengers": "Up to 4",
@@ -91,7 +91,7 @@
           "answer": "Yes, it suits a family group visiting several places together. See our Ziyarat tour pages."
         }
       ],
-      "image": "/assets/photos/toyota-hiace.webp"
+      "image": "/assets/photos/toyota-hiace-madinah.webp"
     },
     {
       "name": "Toyota Coaster",
