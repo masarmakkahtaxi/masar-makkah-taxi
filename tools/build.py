@@ -1,7 +1,7 @@
 """Render editable CMS content into a checked static site. No runtime server."""
 from datetime import date, datetime, timezone
 from hashlib import sha256
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlencode, urlsplit
@@ -248,6 +248,36 @@ def check_faqs(entry):
         required(faq, 'question', 'answer')
 
 
+MINOR_WORDS = frozenset('a an and as at but by for from in into nor of on or per the to via with'.split())
+WORD = re.compile(r"(?<![A-Za-z0-9'’])[A-Za-z][A-Za-z'’]*")
+HEADING = re.compile(r'(<(h[1-4])\b[^>]*>)(.*?)(</\2>)', re.S)
+
+
+def title_case(text):
+    """'Popular tours' becomes 'Popular Tours'. It only adds capitals, so names keep their own."""
+    def fix(match):
+        word = match.group(0)
+        if not word.islower() or (word == 'al' and text[match.end():match.end() + 1] == '-'):
+            return word
+        before = text[:match.start()].rstrip(' \t\r\n\x00')
+        in_middle = (re.search(r'[A-Za-z0-9]', before) and not before.endswith(('.', '?', '!', ':', '('))
+                     and re.search(r'[A-Za-z0-9]', text[match.end():]))
+        if word in MINOR_WORDS and in_middle:
+            return word
+        return word[0].upper() + word[1:]
+    return WORD.sub(fix, text)
+
+
+def title_headings(html):
+    """Apply Title Case to every heading on a finished page."""
+    def fix(match):
+        parts = re.split(r'(<[^>]+>)', match.group(3))
+        words = title_case('\x00'.join(unescape(x) for x in parts[::2])).split('\x00')
+        parts[::2] = [escape(x, quote=False) for x in words]
+        return match.group(1) + ''.join(parts) + match.group(4)
+    return HEADING.sub(fix, html)
+
+
 def slugify(text):
     return re.sub(r'[^a-z0-9]+', '-', str(text).lower()).strip('-')
 
@@ -410,6 +440,10 @@ def build():
         shutil.rmtree(STAGING)
     shutil.copytree(ROOT / 'public', STAGING)
 
+    # Page and card names are used as headings, so capitalise them the same way in menus too.
+    for entry in routes + services['items'] + tours['items'] + posts + pages:
+        entry['title'] = title_case(entry['title'])
+
     # Where each service card leads: its own page, or an existing page named in "page_link".
     known = ({'/routes/', '/fleet/', '/tours/', '/fares/', '/contact/', '/blog/'}
              | {'/routes/' + x['slug'] + '/' for x in routes} | {'/fleet/' + x['slug'] + '/' for x in fleet['items']}
@@ -480,7 +514,7 @@ def build():
             noindex=noindex, og_image=(data or {}).get('image') or settings['social_image'])
         dest = STAGING / (filename or (path.strip('/') + '/index.html' if path != '/' else 'index.html'))
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(html, encoding='utf-8')
+        dest.write_text(title_headings(html), encoding='utf-8')
         if noindex:
             hidden.add(path)
 

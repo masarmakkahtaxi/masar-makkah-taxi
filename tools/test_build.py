@@ -19,7 +19,7 @@ class ContentPublishingTests(unittest.TestCase):
   self.edit('home.json',heading='Travel <safely> & comfortably',seo_title='A "quoted" title <safe>')
   self.edit('settings.json',whatsapp_number='')
   self.build();html=self.output()
-  self.assertIn('Travel &lt;safely&gt; &amp; comfortably',html)
+  self.assertIn('Travel &lt;Safely&gt; &amp; Comfortably',html)
   self.assertIn('<title>A &#34;quoted&#34; title &lt;safe&gt;</title>',html)
   for path in json.loads((self.repo/'content/protected-urls.json').read_text()):
    self.assertTrue((self.repo/'dist'/path.strip('/')/'index.html').exists())
@@ -54,6 +54,7 @@ class ContentPublishingTests(unittest.TestCase):
   self.assertIn('/routes/makkah-to-madinah/ /routes/makkah-madinah-transfer/ 301',self.output('_redirects'))
 
  def test_fares_show_ask_until_a_price_is_entered(self):
+  self.edit('fares.json',rows=[{'route':'Makkah to Madinah'}])
   self.build();self.assertIn('Get fare',self.output('fares/index.html'))
   self.assertNotIn('data-sar',self.output('fares/index.html'))
   self.edit('fares.json',rows=[{'route':'Makkah to Madinah','price_camry':350}]);self.build()
@@ -85,6 +86,9 @@ class ContentPublishingTests(unittest.TestCase):
   self.assertIn('href="/services/airport-transfers/"',html);self.assertIn('href="/tours/taif-day-trip/"',html)
   self.edit('tours.json',items=[]);self.build()
   self.assertNotIn('/tours/taif-day-trip/',self.output('services/index.html'))
+ def test_headings_are_title_case(self):
+  self.edit('home.json',tours_heading='popular tours of al-Haram and the city');self.build()
+  self.assertIn('Popular Tours of al-Haram and the City',self.output())
  def test_bad_video_link_blocks_publication(self):
   self.edit('home.json',video_url='https://youtu.be/abcdefghijk');self.build()
   self.assertIn('youtube-nocookie.com/embed/abcdefghijk',self.output())

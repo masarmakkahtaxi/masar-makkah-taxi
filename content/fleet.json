@@ -7,7 +7,7 @@
   "items": [
     {
       "name": "Toyota Camry",
-      "image": "/assets/photos/camry.webp",
+      "image": "/assets/photos/toyota-camry.webp",
       "type": "Sedan",
       "art": "sedan",
       "passengers": "Up to 4",
@@ -46,11 +46,12 @@
           "question": "Is it suitable for elderly passengers?",
           "answer": "Many families find it easy to board. Tell us about mobility needs so we can check before you book."
         }
-      ]
+      ],
+      "image": "/assets/photos/hyundai-staria.webp"
     },
     {
       "name": "GMC Yukon",
-      "image": "/assets/photos/yukon.webp",
+      "image": "/assets/photos/gmc-yukon.webp",
       "type": "Large SUV",
       "art": "suv",
       "passengers": "Up to 6",
@@ -89,15 +90,16 @@
           "question": "Is a Hiace good for Ziyarat?",
           "answer": "Yes, it suits a family group visiting several places together. See our Ziyarat tour pages."
         }
-      ]
+      ],
+      "image": "/assets/photos/toyota-hiace.webp"
     },
     {
       "name": "Toyota Coaster",
-      "image": "/assets/photos/coaster.webp",
+      "image": "/assets/photos/toyota-coaster.webp",
       "type": "Group coach",
       "art": "coach",
       "passengers": "Up to 20",
-      "bags": "Ask us",
+      "bags": "Ask about",
       "description": "For Umrah groups travelling together.",
       "fare_column": "coaster",
       "published": true,

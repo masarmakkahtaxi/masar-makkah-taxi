@@ -3,36 +3,127 @@
   "heading": "Routes and fares",
   "lead": "Find your route, then confirm the fare for your date on WhatsApp.",
   "seo_title": "Umrah Taxi Fares: Jeddah, Makkah and Madinah | Masar Makkah Taxi",
-  "seo_description": "Ask for Umrah taxi fares between Jeddah Airport, Makkah, Madinah and Taif by route and vehicle.",
+  "seo_description": "Umrah taxi fares in SAR for Jeddah Airport, Makkah, Madinah and Taif routes in a Camry, Staria, GMC, Hiace or Coaster.",
   "show_on_home": true,
   "note": "Fares are per vehicle, per trip. Your written quote confirms the total before you book.",
   "rows": [
     {
-      "route": "Jeddah Airport to Makkah hotel"
+      "route": "Jeddah Airport to Makkah Hotel",
+      "price_camry": 200,
+      "price_yukon": 390,
+      "price_staria": 250,
+      "price_hiace": 300,
+      "price_coaster": 550
     },
     {
-      "route": "Makkah hotel to Jeddah Airport"
+      "route": "Makkah Hotel to Jeddah Airport",
+      "price_camry": 180,
+      "price_yukon": 330,
+      "price_staria": 220,
+      "price_hiace": 270,
+      "price_coaster": 450
     },
     {
-      "route": "Jeddah Airport to Madinah hotel"
+      "route": "Jeddah Airport ⇄ Madinah",
+      "price_camry": 480,
+      "price_yukon": 830,
+      "price_staria": 520,
+      "price_hiace": 580,
+      "price_coaster": 900
     },
     {
-      "route": "Makkah to Madinah"
+      "route": "Makkah ⇄ Madinah",
+      "price_camry": 350,
+      "price_yukon": 800,
+      "price_staria": 450,
+      "price_hiace": 500,
+      "price_coaster": 850
     },
     {
-      "route": "Madinah Airport to Madinah hotel"
+      "route": "Madinah Airport ⇄ Madinah Hotel",
+      "price_camry": 100,
+      "price_yukon": 260,
+      "price_staria": 150,
+      "price_hiace": 200,
+      "price_coaster": 300
     },
     {
-      "route": "Makkah Ziyarat"
+      "route": "Madinah Airport to Makkah Hotel",
+      "price_camry": 600,
+      "price_yukon": 980,
+      "price_staria": 850,
+      "price_coaster": 1150
     },
     {
-      "route": "Madinah Ziyarat"
+      "route": "Taif Airport to Makkah Hotel",
+      "price_camry": 550,
+      "price_yukon": 600,
+      "price_staria": 700,
+      "price_hiace": 800
     },
     {
-      "route": "Makkah to Taif and return"
+      "route": "Jeddah Airport ⇄ Jeddah City",
+      "price_camry": 180,
+      "price_yukon": 330,
+      "price_staria": 250,
+      "price_hiace": 280,
+      "price_coaster": 300
     },
     {
-      "route": "Hotel to Haramain train station"
+      "route": "Makkah Ziyarat",
+      "price_camry": 150,
+      "price_yukon": 370,
+      "price_staria": 250,
+      "price_hiace": 300,
+      "price_coaster": 350
+    },
+    {
+      "route": "Madinah Ziyarat",
+      "price_camry": 150,
+      "price_yukon": 370,
+      "price_staria": 250,
+      "price_hiace": 300,
+      "price_coaster": 350
+    },
+    {
+      "route": "Makkah Ziyarat with Jourana",
+      "price_camry": 250,
+      "price_yukon": 450,
+      "price_staria": 400,
+      "price_hiace": 420,
+      "price_coaster": 400
+    },
+    {
+      "route": "Makkah to Taif Ziyarat",
+      "price_camry": 450,
+      "price_yukon": 850,
+      "price_staria": 400,
+      "price_hiace": 500,
+      "price_coaster": 150
+    },
+    {
+      "route": "Makkah to Madinah via Badr",
+      "price_camry": 450,
+      "price_yukon": 300,
+      "price_staria": 500,
+      "price_hiace": 600,
+      "price_coaster": 280
+    },
+    {
+      "route": "Makkah Hotel to Makkah Train Station",
+      "price_camry": 100,
+      "price_yukon": 250,
+      "price_staria": 150,
+      "price_hiace": 150,
+      "price_coaster": 200
+    },
+    {
+      "route": "Madinah Hotel to Madinah Train Station",
+      "price_camry": 100,
+      "price_yukon": 250,
+      "price_staria": 150,
+      "price_hiace": 150,
+      "price_coaster": 320
     }
   ],
   "body": "## What changes the fare\n\n* **Distance and route**, including any detour\n* **Vehicle size**\n* **Date and season**: Ramadan and Hajj are the busiest times\n* **Stops and waiting time**, such as a miqat stop or a day trip\n* **Pickup time**\n\n## Before you confirm\n\nCheck that your written quote states the total price, the vehicle, the pickup point and time, and the agreed stops. Ask what is included for tolls, parking and waiting.\n\n## Comparing with the train or bus\n\nA private car is priced per vehicle, while train and bus tickets are per person. For a family with luggage, compare the total for the whole group, including the rides to and from stations. Read [taxi, train or bus](/blog/jeddah-airport-to-makkah-taxi-train-or-bus/).",
