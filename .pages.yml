@@ -143,6 +143,18 @@ content:
       required: true
       description: 'Example: /new-name/'
     list: true
+- name: tracking
+  label: Google Analytics & other codes
+  type: file
+  path: content/tracking.json
+  format: json
+  fields:
+  - { name: google_analytics_id, label: Google Analytics ID, type: string, description: 'Looks like G-AB12CD34EF. Leave empty to switch Analytics off.' }
+  - { name: google_site_verification, label: Google Search Console code, type: string, description: 'Choose the HTML tag method and paste the tag here.' }
+  - { name: bing_site_verification, label: Bing Webmaster Tools code, type: string, description: 'Choose the HTML meta tag method and paste the tag here.' }
+  - { name: head_code, label: Other code for the top of every page, type: text, description: 'For code that says paste before </head>. Only paste code from services you trust. Do not repeat Google Analytics here.' }
+  - { name: body_code, label: Other code for the bottom of every page, type: text, description: 'For code that says paste before </body>.' }
+  - { name: privacy_note, label: Privacy policy wording about these tools, type: text, description: 'Added to your privacy page while Analytics or extra code is switched on.' }
 - name: home
   label: Homepage
   type: file
