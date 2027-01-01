@@ -89,6 +89,16 @@ class ContentPublishingTests(unittest.TestCase):
  def test_headings_are_title_case(self):
   self.edit('home.json',tours_heading='popular tours of al-Haram and the city');self.build()
   self.assertIn('Popular Tours of al-Haram and the City',self.output())
+ def test_tracking_codes_appear_only_when_filled(self):
+  self.edit('tracking.json',google_analytics_id='',google_site_verification='',head_code='',body_code='');self.build()
+  self.assertNotIn('googletagmanager',self.output());self.assertNotIn('google-site-verification',self.output())
+  self.edit('tracking.json',google_analytics_id='G-ABC123XYZ',google_site_verification='<meta name="google-site-verification" content="abc123def456" />',head_code='<script>window.x=1</script>',body_code='<noscript><img height="1" width="1" src="https://example.com/p.gif"></noscript>');self.build()
+  html=self.output()
+  self.assertIn('gtag/js?id=G-ABC123XYZ',html);self.assertIn('content="abc123def456"',html)
+  self.assertIn('window.x=1',html);self.assertIn('p.gif',html)
+  privacy=self.output('privacy/index.html')
+  self.assertIn('Analytics and Other Tools',privacy);self.assertNotIn('does not include advertising trackers',privacy)
+  self.edit('tracking.json',head_code='<script>unfinished');self.build(False)
  def test_bad_video_link_blocks_publication(self):
   self.edit('home.json',video_url='https://youtu.be/abcdefghijk');self.build()
   self.assertIn('youtube-nocookie.com/embed/abcdefghijk',self.output())

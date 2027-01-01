@@ -278,6 +278,48 @@ def title_headings(html):
     return HEADING.sub(fix, html)
 
 
+def tracking_codes():
+    """Analytics and verification codes from the dashboard. A whole pasted tag is accepted too."""
+    codes = with_defaults(load('tracking.json', default={}), google_analytics_id='', google_site_verification='',
+                          bing_site_verification='', head_code='', body_code='', privacy_note='')
+    value = codes['google_analytics_id'].strip()
+    found = re.search(r'\bG-[A-Z0-9]{4,20}\b', value.upper())
+    if value and not found:
+        raise ValueError('Google Analytics ID should look like G-AB12CD34EF')
+    codes['google_analytics_id'] = found.group(0) if found else ''
+    for key, name in (('google_site_verification', 'Google Search Console'), ('bing_site_verification', 'Bing')):
+        value = codes[key].strip()
+        tag = re.search(r'content\s*=\s*["\']([^"\']+)["\']', value)
+        value = (tag.group(1) if tag else value).strip()
+        if value and not re.fullmatch(r'[A-Za-z0-9_=+/.-]{8,200}', value):
+            raise ValueError(f'{name} code: paste the HTML tag, or only the code inside content=""')
+        codes[key] = value
+    for key in ('head_code', 'body_code'):
+        value = codes[key].strip()
+        # An unclosed tag would swallow the whole page, so refuse it and keep the last good website.
+        for tag in ('script', 'style', 'noscript'):
+            if len(re.findall(rf'<{tag}\b', value, re.I)) != len(re.findall(rf'</{tag}\s*>', value, re.I)):
+                raise ValueError(f'Extra code: a <{tag}> tag is not closed. Paste the complete code')
+        if value.count('<!--') != value.count('-->'):
+            raise ValueError('Extra code: a comment is not closed. Paste the complete code')
+        codes[key] = value
+    return codes
+
+
+def add_extra_code(folder, head, body):
+    """Added after the page checks, so another company's snippet is not judged by our own page rules."""
+    if not head and not body:
+        return
+    for file in folder.rglob('*.html'):
+        html = file.read_text(encoding='utf-8')
+        if head:
+            html = html.replace('</head>', head + '\n</head>', 1)
+        if body:
+            end = html.rfind('</body>')
+            html = html[:end] + body + '\n' + html[end:]
+        file.write_text(html, encoding='utf-8')
+
+
 def slugify(text):
     return re.sub(r'[^a-z0-9]+', '-', str(text).lower()).strip('-')
 
@@ -357,6 +399,16 @@ def build():
         for fact in route['facts']:
             required(fact, 'label', 'value')
     pages = collection('pages')
+    tracking = tracking_codes()
+    if tracking['google_analytics_id'] or tracking['head_code'] or tracking['body_code']:
+        # Keep the privacy policy truthful while these tools are switched on.
+        for page in pages:
+            if page['slug'] == 'privacy' and tracking['privacy_note'].strip():
+                text = page['body'].replace('This site does not include advertising trackers. ', '')
+                section = '## Analytics and other tools\n\n' + tracking['privacy_note'].strip() + '\n\n'
+                marker = '## Changes to this notice'
+                page['body'] = (text.replace(marker, section + marker, 1) if marker in text
+                                else text + '\n\n' + section)
     posts = blog_posts()
 
     services = load('services.json')
@@ -458,7 +510,7 @@ def build():
     hidden = set()
     lastmod = {}
     context = {
-        'texts': texts, 'tours': tours, 'settings': settings, 'home': home, 'faqs': faqs, 'routes': routes, 'services': services,
+        'tracking': tracking, 'texts': texts, 'tours': tours, 'settings': settings, 'home': home, 'faqs': faqs, 'routes': routes, 'services': services,
         'fleet': fleet, 'fares': fares, 'fare_rows': fare_rows, 'fare_columns': fare_columns,
         'has_prices': has_prices, 'gallery': gallery, 'reviews': reviews, 'blog': blog, 'posts': posts,
         'locations': locations, 'video_id': youtube_id(home['video_url']),
@@ -631,6 +683,7 @@ def build():
 
     resolve_content_links(STAGING, set(paths) | {'/404/'}, moved)
     count = check_output(STAGING, domain)
+    add_extra_code(STAGING, tracking['head_code'], tracking['body_code'])
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     STAGING.rename(OUTPUT)

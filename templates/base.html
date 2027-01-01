@@ -16,6 +16,12 @@
 <meta property="og:site_name" content="{{ settings.business_name }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ settings.logo }}" type="image/svg+xml">
+{%- if tracking.google_site_verification %}<meta name="google-site-verification" content="{{ tracking.google_site_verification }}">{% endif %}
+{%- if tracking.bing_site_verification %}<meta name="msvalidate.01" content="{{ tracking.bing_site_verification }}">{% endif %}
+{%- if tracking.google_analytics_id %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ tracking.google_analytics_id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ tracking.google_analytics_id }}');</script>
+{%- endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap">
