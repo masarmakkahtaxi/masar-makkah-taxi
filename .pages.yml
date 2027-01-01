@@ -155,6 +155,10 @@ content:
   - { name: head_code, label: Other code for the top of every page, type: text, description: 'For code that says paste before </head>. Only paste code from services you trust. Do not repeat Google Analytics here.' }
   - { name: body_code, label: Other code for the bottom of every page, type: text, description: 'For code that says paste before </body>.' }
   - { name: privacy_note, label: Privacy policy wording about these tools, type: text, description: 'Added to your privacy page while Analytics or extra code is switched on.' }
+  - { name: cookie_banner, label: Ask visitors before using cookies, type: boolean, description: 'The message appears only when Analytics or extra code is filled in.' }
+  - { name: cookie_message, label: Cookie message, type: text }
+  - { name: cookie_accept, label: Accept button text, type: string }
+  - { name: cookie_decline, label: Decline button text, type: string }
 - name: home
   label: Homepage
   type: file
