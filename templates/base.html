@@ -18,7 +18,7 @@
 <link rel="icon" href="{{ settings.logo }}" type="image/svg+xml">
 {%- if tracking.google_site_verification %}<meta name="google-site-verification" content="{{ tracking.google_site_verification }}">{% endif %}
 {%- if tracking.bing_site_verification %}<meta name="msvalidate.01" content="{{ tracking.bing_site_verification }}">{% endif %}
-{%- if tracking.google_analytics_id %}
+{%- if tracking.google_analytics_id and not tracking.banner %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ tracking.google_analytics_id }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ tracking.google_analytics_id }}');</script>
 {%- endif %}
@@ -82,7 +82,7 @@
       <p>{{ settings.footer_description | multiline }}</p>
     </div>
     <div><h3>Explore</h3><nav aria-label="Explore"><a href="/routes/">Our routes</a><a href="/fares/">Fares</a><a href="/fleet/">Vehicles</a><a href="/services/">Services</a><a href="/tours/">Tours</a>{% if reviews['items'] %}<a href="/reviews/">Reviews</a>{% endif %}{% if posts %}<a href="/blog/">Travel guides</a>{% endif %}</nav></div>
-    <div><h3>Information</h3><nav aria-label="Information"><a href="/about/">About us</a><a href="/booking-terms/">Booking terms</a><a href="/privacy/">Privacy policy</a><a href="/#faqs">FAQs</a></nav></div>
+    <div><h3>Information</h3><nav aria-label="Information"><a href="/about/">About us</a><a href="/booking-terms/">Booking terms</a><a href="/privacy/">Privacy policy</a><a href="/#faqs">FAQs</a>{% if tracking.banner %}<button type="button" class="link-button" data-consent-open hidden>Cookie settings</button>{% endif %}</nav></div>
     <div><h3>Contact</h3><nav aria-label="Contact">
       <a href="/contact/" data-whatsapp>WhatsApp us</a>
       {%- if settings.phone_number %}<a class="notranslate" href="tel:{{ settings.phone_link }}">{{ settings.phone_number }}</a>{% endif %}
@@ -99,5 +99,14 @@
   <a class="button gold" href="/#quote">{{ texts.quote_button }}</a>
 </div>
 <div class="toast" id="contact-status" role="status" hidden></div>
+{%- if tracking.banner %}
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" data-ga="{{ tracking.google_analytics_id }}" hidden>
+  <p>{{ tracking.cookie_message }} <a href="/privacy/">Privacy policy</a></p>
+  <div class="consent-buttons">
+    <button type="button" class="button" data-consent="no">{{ tracking.cookie_decline }}</button>
+    <button type="button" class="button" data-consent="yes">{{ tracking.cookie_accept }}</button>
+  </div>
+</div>
+{%- endif %}
 </body>
 </html>

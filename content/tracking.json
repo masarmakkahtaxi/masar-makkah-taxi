@@ -4,5 +4,9 @@
   "bing_site_verification": "",
   "head_code": "",
   "body_code": "",
-  "privacy_note": "This website uses third-party tools, such as Google Analytics, to measure visits and improve the service. These tools may set cookies and receive technical information such as your IP address, device type and the pages you view."
+  "privacy_note": "This website uses third-party tools, such as Google Analytics, to measure visits and improve the service. These tools may set cookies and receive technical information such as your IP address, device type and the pages you view.",
+  "cookie_banner": true,
+  "cookie_message": "We use cookies to see how visitors use our website so we can improve it. They are only switched on if you accept.",
+  "cookie_accept": "Accept",
+  "cookie_decline": "Decline"
 }

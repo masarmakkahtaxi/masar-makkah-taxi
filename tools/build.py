@@ -281,7 +281,10 @@ def title_headings(html):
 def tracking_codes():
     """Analytics and verification codes from the dashboard. A whole pasted tag is accepted too."""
     codes = with_defaults(load('tracking.json', default={}), google_analytics_id='', google_site_verification='',
-                          bing_site_verification='', head_code='', body_code='', privacy_note='')
+                          bing_site_verification='', head_code='', body_code='', privacy_note='', cookie_banner=True)
+    for key, fallback in (('cookie_message', 'We use cookies to see how visitors use our website so we can improve it. They are only switched on if you accept.'),
+                          ('cookie_accept', 'Accept'), ('cookie_decline', 'Decline')):
+        codes[key] = str(codes.get(key) or '').strip() or fallback
     value = codes['google_analytics_id'].strip()
     found = re.search(r'\bG-[A-Z0-9]{4,20}\b', value.upper())
     if value and not found:
@@ -297,13 +300,43 @@ def tracking_codes():
     for key in ('head_code', 'body_code'):
         value = codes[key].strip()
         # An unclosed tag would swallow the whole page, so refuse it and keep the last good website.
-        for tag in ('script', 'style', 'noscript'):
+        for tag in ('script', 'style', 'noscript', 'template'):
             if len(re.findall(rf'<{tag}\b', value, re.I)) != len(re.findall(rf'</{tag}\s*>', value, re.I)):
                 raise ValueError(f'Extra code: a <{tag}> tag is not closed. Paste the complete code')
         if value.count('<!--') != value.count('-->'):
             raise ValueError('Extra code: a comment is not closed. Paste the complete code')
         codes[key] = value
+    codes['head_always'], codes['head_held'] = split_head(codes['head_code'])
+    active = lambda code: bool(re.sub(r'(?s)<!--.*?-->', '', code).strip())
+    codes['uses_tools'] = bool(codes['google_analytics_id']) or active(codes['head_held']) or active(codes['body_code'])
+    codes['banner'] = bool(codes['cookie_banner']) and codes['uses_tools']
     return codes
+
+
+def split_head(code):
+    """Verification <meta> and <link> tags set no cookies and must stay readable, so only the rest waits."""
+    always = []
+
+    def take(match):
+        if not match.group('tag'):
+            return match.group(0)
+        always.append(match.group('tag'))
+        return ''
+    held = re.sub(r'(?is)<(script|style|noscript|template)\b.*?</\1\s*>|<!--.*?-->|(?P<tag><(?:meta|link)\b[^>]*>)',
+                  take, code)
+    return '\n'.join(always), held.strip()
+
+
+def extra_code(tracking):
+    """With the banner on, the browser keeps added scripts inside <template> until the visitor accepts."""
+    if not tracking['banner']:
+        return tracking['head_code'], tracking['body_code']
+    head, held, body = tracking['head_always'], tracking['head_held'], tracking['body_code']
+    if held:
+        head += '\n<template data-after-consent="head">' + held + '</template>'
+    if body:
+        body = '<template data-after-consent="body">' + body + '</template>'
+    return head.strip(), body
 
 
 def add_extra_code(folder, head, body):
@@ -400,12 +433,17 @@ def build():
             required(fact, 'label', 'value')
     pages = collection('pages')
     tracking = tracking_codes()
-    if tracking['google_analytics_id'] or tracking['head_code'] or tracking['body_code']:
+    if tracking['uses_tools']:
         # Keep the privacy policy truthful while these tools are switched on.
         for page in pages:
             if page['slug'] == 'privacy' and tracking['privacy_note'].strip():
                 text = page['body'].replace('This site does not include advertising trackers. ', '')
-                section = '## Analytics and other tools\n\n' + tracking['privacy_note'].strip() + '\n\n'
+                note = tracking['privacy_note'].strip()
+                if tracking['banner']:
+                    note += (f"\n\nThese tools stay switched off until you choose {tracking['cookie_accept']} on the "
+                             'cookie message. Your choice is saved in your browser, and you can change it at any time '
+                             'with Cookie settings at the bottom of any page.')
+                section = '## Analytics and other tools\n\n' + note + '\n\n'
                 marker = '## Changes to this notice'
                 page['body'] = (text.replace(marker, section + marker, 1) if marker in text
                                 else text + '\n\n' + section)
@@ -683,7 +721,7 @@ def build():
 
     resolve_content_links(STAGING, set(paths) | {'/404/'}, moved)
     count = check_output(STAGING, domain)
-    add_extra_code(STAGING, tracking['head_code'], tracking['body_code'])
+    add_extra_code(STAGING, *extra_code(tracking))
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     STAGING.rename(OUTPUT)

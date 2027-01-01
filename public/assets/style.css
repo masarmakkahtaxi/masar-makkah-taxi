@@ -206,6 +206,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .floating-wa:hover{color:var(--white)}
 .floating-wa .icon{width:30px;height:30px}
 .mobile-bar{display:none}
+.consent{position:fixed;left:16px;bottom:16px;z-index:60;width:min(430px,calc(100% - 32px));padding:18px 20px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 50px rgba(0,0,0,.28);font-size:.9rem}
+.consent p{margin:0 0 14px}
+.consent a{color:var(--green);font-weight:700}
+.consent-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.site-footer .link-button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.site-footer .link-button:hover{text-decoration:underline}
 .toast{position:fixed;right:22px;bottom:96px;z-index:30;max-width:340px;padding:16px 18px;border-radius:12px;background:var(--white);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.93rem}
 .nojs{padding:14px;text-align:center;background:var(--gold-soft);color:#5c4000}
 
@@ -320,5 +326,6 @@ html.translated-rtl .fares tbody th,html.translated-rtl .fares thead th:first-ch
   .mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:26;padding:10px 12px;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0001}
   .toast{left:14px;right:14px;bottom:86px;max-width:none}
 }
+@media(max-width:640px){.consent{left:10px;width:calc(100% - 20px);bottom:80px;padding:14px 16px;font-size:.85rem}}
 @media(max-width:360px){.form-grid{grid-template-columns:1fr}.brand-name{font-size:1.02rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

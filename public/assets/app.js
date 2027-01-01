@@ -53,6 +53,65 @@
     widget.defer = true;
     document.body.appendChild(widget);
   }
+  // Cookie choice. Analytics and other added codes wait until the visitor accepts.
+  const consent = document.querySelector('#consent');
+  if (consent) {
+    const key = 'masar-cookie-choice';
+    let started = false;
+    const saved = () => { try { return localStorage.getItem(key); } catch { return null; } };
+    const save = value => { try { localStorage.setItem(key, value); } catch {} };
+    const show = open => { consent.hidden = !open; };
+    // Scripts copied from a <template> are rebuilt so that they run, one after another in their written order.
+    const place = (node, target) => {
+      if (node.nodeName !== 'SCRIPT') { target.appendChild(document.importNode(node, true)); return null; }
+      const script = document.createElement('script');
+      [...node.attributes].forEach(a => script.setAttribute(a.name, a.value));
+      script.textContent = node.textContent;
+      if (!node.hasAttribute('src') || node.hasAttribute('async')) { target.appendChild(script); return null; }
+      return new Promise(done => { script.async = false; script.onload = script.onerror = done; target.appendChild(script); });
+    };
+    const start = async () => {
+      if (started) return;
+      started = true;
+      const id = consent.dataset.ga;
+      if (id) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', id);
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(tag);
+      }
+      for (const holder of document.querySelectorAll('template[data-after-consent]')) {
+        const target = holder.dataset.afterConsent === 'head' ? document.head : document.body;
+        for (const node of [...holder.content.childNodes]) await place(node, target);
+      }
+    };
+    const removeCookies = () => {
+      const site = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').map(c => c.split('=')[0].trim())
+        .filter(name => /^_(ga|gid|gat|gcl|fbp|clck|clsk)/.test(name))
+        .forEach(name => ['', '; domain=' + site, '; domain=.' + site].forEach(domain => {
+          document.cookie = name + '=; Max-Age=0; path=/' + domain;
+        }));
+    };
+    consent.addEventListener('click', e => {
+      const button = e.target.closest('[data-consent]');
+      if (!button) return;
+      const choice = button.dataset.consent;
+      save(choice);
+      show(false);
+      if (choice === 'yes') start();
+      else if (started) { removeCookies(); location.reload(); }
+    });
+    document.querySelectorAll('[data-consent-open]').forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => show(true));
+    });
+    if (saved() === 'yes') start(); else if (saved() !== 'no') show(true);
+  }
   // SAR / USD switch on the fare table. The riyal is pegged at 3.75 to the dollar.
   const currency = document.querySelector('.currency');
   if (currency) {

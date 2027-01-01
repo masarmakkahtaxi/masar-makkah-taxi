@@ -1,6 +1,6 @@
 """Exercise real CMS edits against a disposable copy of the repository."""
 from pathlib import Path
-import json,shutil,subprocess,sys,tempfile,unittest
+import json,re,shutil,subprocess,sys,tempfile,unittest
 ROOT=Path(__file__).resolve().parents[1]
 
 class ContentPublishingTests(unittest.TestCase):
@@ -90,7 +90,7 @@ class ContentPublishingTests(unittest.TestCase):
   self.edit('home.json',tours_heading='popular tours of al-Haram and the city');self.build()
   self.assertIn('Popular Tours of al-Haram and the City',self.output())
  def test_tracking_codes_appear_only_when_filled(self):
-  self.edit('tracking.json',google_analytics_id='',google_site_verification='',head_code='',body_code='');self.build()
+  self.edit('tracking.json',cookie_banner=False,google_analytics_id='',google_site_verification='',head_code='',body_code='');self.build()
   self.assertNotIn('googletagmanager',self.output());self.assertNotIn('google-site-verification',self.output())
   self.edit('tracking.json',google_analytics_id='G-ABC123XYZ',google_site_verification='<meta name="google-site-verification" content="abc123def456" />',head_code='<script>window.x=1</script>',body_code='<noscript><img height="1" width="1" src="https://example.com/p.gif"></noscript>');self.build()
   html=self.output()
@@ -99,6 +99,17 @@ class ContentPublishingTests(unittest.TestCase):
   privacy=self.output('privacy/index.html')
   self.assertIn('Analytics and Other Tools',privacy);self.assertNotIn('does not include advertising trackers',privacy)
   self.edit('tracking.json',head_code='<script>unfinished');self.build(False)
+ def test_cookie_banner_holds_tools_until_accepted(self):
+  verify='<meta name="p:domain_verify" content="abc123">'
+  self.edit('tracking.json',cookie_banner=True,google_analytics_id='',google_site_verification='',head_code=verify,body_code='');self.build()
+  self.assertNotIn('id="consent"',self.output());self.assertIn(verify,self.output())
+  self.edit('tracking.json',google_analytics_id='G-ABC123XYZ',head_code=verify+'<script>window.x=1</script>',body_code='<script src="https://example.com/chat.js"></script>');self.build()
+  html=self.output()
+  for part in ('data-ga="G-ABC123XYZ"','data-consent="yes"','data-consent="no"','data-consent-open'):self.assertIn(part,html)
+  outside=re.sub(r'(?s)<template data-after-consent.*?</template>','',html)
+  self.assertIn(verify,outside);self.assertNotIn('googletagmanager',html)
+  self.assertNotIn('window.x=1',outside);self.assertNotIn('chat.js',outside)
+  self.assertIn('until you choose Accept',self.output('privacy/index.html'))
  def test_bad_video_link_blocks_publication(self):
   self.edit('home.json',video_url='https://youtu.be/abcdefghijk');self.build()
   self.assertIn('youtube-nocookie.com/embed/abcdefghijk',self.output())
